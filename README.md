@@ -1,137 +1,75 @@
-# Implement Metrics (SOAR I-6)
+# Does Structure Survive Scale? Diagnosing Hierarchy in Sparse Autoencoders
 
-Grades candidate parent→child edges between the nested blocks of a **Matryoshka SAE** on
-`google/gemma-2-2b` (residual stream, layers 1–24). A family of competing metrics decides which
-"edges" are real hierarchy and which are frequency, splitting or co-occurrence artifacts.
+Companion code, synthetic benchmarks, calibration suites, and frozen evaluation artifacts for **"Does Structure Survive Scale? Diagnosing Hierarchy in SAEs"**.
 
-The SAE has `D_SAE = 32768` features in 5 nested blocks with prefix lengths
-`[128, 512, 2048, 8192, 32768]` → `B0=[0,128) B1=[128,512) B2=[512,2048) B3=[2048,8192) B4=[8192,32768)`.
-Cross-block edges are computed between **adjacent** blocks only.
+Recent Sparse Autoencoder (SAE) variants — including **Matryoshka SAEs** and **Temporal SAEs (T-SAE)** — impose nested or temporal bottlenecks intended to organize features from coarse concepts to fine refinements. Because naive co-activation coverage $R = P(\text{parent} \mid \text{child})$ conflates genuine hierarchy with dense base-rate firing, token-frequency coincidences, feature splitting, and feature absorption, this repository provides a diagnostic metric suite and synthetic pathology benchmark to evaluate recovered feature graphs across three scales:
 
+1. **Controlled synthetic benchmarks & trained toys** (`toygen/`, `synthdict/`, `scoring/`, `validation/`) — known ground-truth concept trees and confound worlds under controlled doses of absorption, splitting, and composition.
+2. **PCFG transformers** (`outputs/pcfg-matryoshka/`) — Matryoshka SAEs trained on controlled probabilistic context-free grammar corpora across delimiter-density sweeps and layers.
+3. **Pretrained LLMs** (`outputs/gemma-2-2b/`, `outputs/gemma-2-2b-tsae/`) — released Matryoshka SAEs (layers 1–24, $D = 32{,}768$ in 5 nested blocks) and Temporal SAEs (layer 12, $D = 16{,}384$ in 2 blocks) on `google/gemma-2-2b`.
 
-| Where to go                | What is there                                                                                                                          |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [metrics/](metrics/)       | every metric: formula, threshold, what it catches, what it is blind to                                                                 |
-| [outputs/](outputs/)       | all results — reports (`.json`, `.md`), paper figures, validation tiers                                                               |
-| [validation/](validation/) | the two calibration tiers scored against a known tree (synthetic toy, trained toy) plus the qualitative Tier 3 and the lateral control |
+---
 
-## Install and run
+## Repository Layout
 
-Run everything from the `metrics/` directory.
+| Path | Description |
+| --- | --- |
+| [`metrics/`](metrics/) | Core per-edge and neighbourhood metrics: reverse/forward coverage (`coverage.py`), PMI independence null (`independence_null.py`), rare-token survival (`token_control.py`), single-feature ablation gain (`reconstruction.py`), linear-probe $S_{\text{res}}$ rank check (`sres.py`), out-degree & superparent detection (`outdegree.py`), global & parent-conditioned sibling redundancy (`sibling_redundancy.py`), joint-child coverage & energy share (`joint_child.py`), within-block directed edges (`in_block.py`), and shared decision rules (`metrics/rules/`). |
+| [`metrics_v2/`](metrics_v2/) | Grouped structure vs. pathology interface over the core metric functions, including feature-splitting detectors. |
+| [`toygen/`](toygen/) | Synthetic concept-world generators (`hierarchy_overlap`, `hierarchy_orthogonal`, `dense`, `frequency`, `topical`). |
+| [`synthdict/`](synthdict/) | Synthetic dictionary construction, non-negative least-squares (NNLS) activation fitting, and controlled injection of absorption, splitting, and composition. |
+| [`scoring/`](scoring/) | Rule evaluation (`H_r`, `C_r`, `D_r`, `F_r`), Wilson confidence intervals, and SAEBench splitting/absorption baselines. |
+| [`validation/`](validation/) | Three-tier calibration suite (`calibrate_on_synthetic_toy.py` — 17/17 scorecard rows covering all 21 metric functions; `calibrate_on_trained_toy.py` — trained Matryoshka SAE on the Bussmann tree; `qualitative_check.py` — Neuronpedia autointerp inspection; `threshold_sweep.py`). |
+| [`reporting/`](reporting/) | Reproducible generators for paper tables and figures (`make_pure_metrics.py`, `make_survival_funnel.py`, `make_tsae_report.py`, `make_report_figures.py`, `make_report_tables.py`). |
+| [`outputs/`](outputs/) | Frozen per-run reports (`metrics_report.json`, `second_pass.json`), calibration scorecards, threshold sweeps, and generated figures (`outputs/paper_figuers/`). |
+| [`tests/`](tests/) | Unit tests, source-agnostic pipeline checks, rule verification, and closed-form mathematical checks. |
+| [`PRECOMMIT.md`](PRECOMMIT.md) | Pre-committed metric definitions, rule thresholds, and synthetic benchmark specifications. |
+
+---
+
+## Installation
 
 ```bash
-pip install torch sae_lens datasets numpy matplotlib scipy   # scipy: NNLS for the synthetic dictionaries (synthdict/activations.py)
-
-python3 run_pipeline.py         # every stage in order, refusing any whose inputs are missing
-python3 run_pipeline.py --list  # show the order and what is already satisfied
-python3 run_pipeline.py --from 02   # resume after the slow one
+pip install -r requirements.txt
 ```
 
-The cached statistics (`outputs/**/exp0_stats.pt`, ~700 MB per layer) are not in git. They are on
-the Hub:
+Run the offline unit and mathematical test suite (~4s, no GPU or network required):
 
 ```bash
-hf download soar-eleuther-i6-hierarchy/experiment_0-stats --repo-type dataset --local-dir outputs/
+pytest -q
 ```
 
-## What each metric catches
+---
 
-The validation table: **metrics (rows) × properties (columns)**. A candidate pair can look like an edge for seven different reasons. Only one of them is real
-hierarchy; the rest are the pathologies the metrics have to separate out. Each metric is a partial
-detector, so the question for every metric is not "is it correct" but **which column does it add**.
+## Reproducing Results
 
+### 1. Offline calibrations & synthetic benchmarks (CPU)
 
-| Metric                                                | Parent→child | Absorption | Splitting | Superparent | Siblings | Frequency coincidence | Concept co-occurrence |
-| ------------------------------------------------------- | :-------------: | :----------: | :---------: | :-----------: | :--------: | :---------------------: | :---------------------: |
-| **1a** Coverage — reverse `R`                        |      ◐      |     ✗     |    ✗    |     ✗     |    ✗    |          ✗          |          ✗          |
-| **1b** Coverage — forward `F`                        |      ◐      |     ✗     |    ✗    |     ◐     |    ✗    |          ✗          |          ✗          |
-| **1c** Joint-child `R_supp` / `R_mass` / energy share |      ◐      |     ✗     |    ✅    |     ✅     |    ✗    |          ✗          |          ✗          |
-| **2a** Reconstruction ablation (contribution filter)  |      ◐      |     ✗     |    ✗    |     ✗     |    ✗    |          ◐          |          ✗          |
-| **2b** `S_res` probe, rank-scored                     |      ✅      |     ◐     |    ✗    |     ◐     |    ◐    |          ✅          |          ✗          |
-| **3** Sibling redundancy                              |      ◐      |     ✗     |    ✅    |     ✗     |    ✅    |          ✗          |          ✗          |
-| **4** Out-degree / superparent                        |      ✗      |     ✗     |    ✗    |     ✅     |    ✗    |          ◐          |          ✗          |
-| **5** Token-frequency control                         |      ◐      |     ✗     |    ✗    |     ◐     |    ✗    |          ✅          |          ✗          |
-| **6** Independence null (PMI / Dev)                   |      ◐      |     ✗     |    ✗    |     ✅     |    ✗    |          ✅          |          ✗          |
-| **7** In-block directed coverage                      |      ✅      |     ✗     |    ✅    |     ✗     |    ✅    |          ✗          |          ✗          |
+```bash
+# Tier-1 synthetic scorecard (17/17 checks across all 21 metric functions)
+python3 validation/calibrate_on_synthetic_toy.py
 
-✅ detects this property · ◐ partial — necessary but not sufficient, or only in some regimes · ✗ blind
+# Regenerate pure-metrics tables, survival funnels, and paper figures from frozen reports
+python3 -m reporting.make_pure_metrics
+python3 -m reporting.make_survival_funnel
+python3 -m reporting.make_tsae_report
+python3 -m reporting.make_report_figures
+python3 -m reporting.make_report_tables
+```
 
-**The properties.** *Parent→child*: the child is a genuine refinement of the parent. *Absorption*:
-the child has absorbed a case from the parent, so the parent goes **silent** exactly where the child
-fires. *Splitting*: the "children" are near-copies of one another. *Superparent*: one parent fans out
-over most of the next block and fires on a huge share of tokens. *Siblings*: the two features are
-co-level (co-hyponyms or co-extensive duplicates), not parent and child. *Frequency coincidence*: the
-co-firing is base rate, carried by high-frequency tokens. *Concept co-occurrence*: both features are
-specific and genuinely unrelated (`enzyme`, `CT scan`) but share a latent topic (`biology`), so they
-co-fire in the same documents.
+### 2. Full LLM / SAE evaluation pipeline (`collect_statistics.py` → `run_metrics.py` → `run_token_metrics.py`)
 
-**Two columns are still open — and are now demonstrated rather than argued.**
-[`validation/synthetic_toy_world.py`](validation/synthetic_toy_world.py) carries a scored negative control for each:
-an absorbed child (the true edge has `R = 0.00` and never enters the candidate set) and a
-shared-topic pair (a non-edge that clears coverage, reconstruction, the frequency control *and*
-PMI). Both rows pass when the battery does **nothing**, so a regression turns a stated limitation
-into a visible failure.
+Per-layer cached statistics (`exp0_stats.pt` and `token_cache/`, ~700 MB per layer) are excluded from Git by size. You can either recompute them on a GPU/MPS device or run the downstream stages from cached statistics:
 
-- **Concept co-occurrence is caught by nothing.** `enzyme` → `CT scan` passes coverage (they co-fire),
-  passes reconstruction (both carry mass on biology tokens), passes token-frequency control (biology
-  tokens are not frequent), and passes PMI (they are *not* independent — the shared topic makes
-  PMI > 0). Closing it needs a **model-based null**: a topic model / LDA-style `M` that removes the
-  shared concept and asks whether the residuals `a = enzyme − biology`, `b = CT − biology` are still
-  dependent. Not implemented in this tranche.
+```bash
+# Inspect pipeline stages and satisfied inputs for the selected Gemma-2-2B layer
+EXP0_LAYER=12 python3 run_pipeline.py --list
 
-  **It is not hypothetical, and it is the commonest way a survivor is wrong.** Reading all 48
-  surviving edges at B0→B1 against Neuronpedia labels (8 per layer, six layers), eight are a
-  semantic parent with a function-word or formatting child — *"formal legal terminology"* → the word
-  **"the"**, *"code, formulas and citations"* → **blank lines**. Every one clears the whole battery.
-  So this column costs roughly **one sixth of what survives**.
-- **Absorption** is only reachable through decoder geometry (`S_res`), and even there the edge never
-  arrives: coverage gates the candidate set, and an absorbed child has low `R` by construction, so
-  the pair is dropped before any later metric sees it.
+# Run the full pipeline on Gemma-2-2B layer 12 (include B3->B4 with EXP0_B3B4=1)
+EXP0_LAYER=12 python3 run_pipeline.py
 
-Cells are read off each metric's construction (see the module docstrings) together with the
-calibrations below — they state what a metric is *able* to separate, not a measured accuracy on the
-real SAE. Every cell is now exercised by a Tier-1 row: the calibration covers **21/21 metric
-functions**, which it did not until 7 August.
+# Resume from stage 02 when exp0_stats.pt is already present
+EXP0_LAYER=12 python3 run_pipeline.py --from 02
+```
 
-One cell needs its own caveat. **2b's ability to disfavour a superparent is bounded by dictionary
-size.** The rank rule is a geometry test, so an unrelated parent passes whenever chance puts it in
-the top *k* of *D* — `k/D`, which is 0.015% on gemma's 32768 latents but 0.28% on a 1792-latent PCFG
-dictionary and 11.9% on the toy. It ranks a superparent far down (median rank 24 of 42 against the
-true parent's 1), and the top-*k* cutoff is what lets chance through. An `S_res` pass rate is only
-comparable between dictionaries of similar size.
-
-### Why trust the table: three tiers
-
-Each tier gives up one guarantee and gains one dose of reality; a metric we trust has to hold across
-all three. ("Tier", not "layer", to avoid confusion with the model's residual-stream layers.)
-
-
-| Tier                 | What it is                                                                                                             | Ground truth?          | What it proves                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| **1. Synthetic toy** | a known 5-parent tree plus six injected structures, reduced to cached stats*and* to the per-token view the probes need | yes, by construction   | the maths is right —**14/14 rows**, covering all 21 metric functions, each pathology caught by its intended metric |
-| **2. Trained toy**   | a Matryoshka SAE actually trained on the known tree; metrics run on the*learned* features                              | yes, the tree is known | the metrics survive real training — precision 1.00, recall 1.00, 0 false positives, all 20 features learned        |
-| **3. Released SAE**  | the published`gemma-2-2b` Matryoshka SAE, read against Neuronpedia labels                                              | none — human reading  | 48 survivors read against autointerp labels                                                                         |
-
-Tier 1 is certain but artificial; Tier 3 is realistic but has no ground truth and is a checkpoint we
-did not train, which is what *released* names — the rungs below it are real SAEs too. Tier 2 is the
-only rung with both a trained SAE and a known answer.
-
-**Tier 2 does not isolate the variable it is named for.** It runs on a clean 20-feature tree while
-Tier 1 grades a larger pathology-injected world, so it changes the toy as well as the statistics.
-What it does isolate is **blame** — a missed edge counts against a metric only if the SAE learned
-both endpoints — and that is what it is for.
-
-**The PCFG SAE is a control, not a rung.** A tier earns its place by scoring the battery against a
-known answer, and the PCFG run has none: its grammar is known, but nothing maps a latent to a grammar
-symbol, so it reports the same battery outputs as Tier 3 rather than a recovery score. The helper a
-mapping would be built from exists — `pcfg_bridge.grammar.vocab.role_of(token_id)` in the PCFG repo —
-and until it is consumed, the run answers a different question: what corpus complexity does to the
-same battery, between a hand-built world and natural language. Its numbers are in
-[`outputs/pcfg-matryoshka/`](outputs/pcfg-matryoshka/), not on the ladder.
-
-**Scope.** Tier 1 scores **14/14 rows**, covering **21/21 metric functions** —
-including `S_res` and in-block directed coverage, which until 7 August were graded by nothing. The
-page used to say the probe functions were "calibrated in Tier 2"; Tier 2 imports five functions and
-none of them is one of those. Two rows are negative controls that pass when the battery does *not*
-act, so absorption and shared-topic co-occurrence are demonstrated limitations rather than asserted
-ones. Full detail and how to run each tier: **[validation/README.md](validation/README.md)**.
+`collect_statistics.collect()` is source-agnostic: any model, corpus, and SAE exposing `.encode()`, `.decode()`, and `.W_dec` with a block-range configuration produces a schema-v2 `exp0_stats.pt` that `run_metrics.py` and `run_token_metrics.py` grade without modification.

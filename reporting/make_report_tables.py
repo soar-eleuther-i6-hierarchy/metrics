@@ -812,50 +812,6 @@ def t_null(layers, second, pcfg):
          "vs.\\ null"], rows, star=True)
 
 
-# ---------------------------------------------------------------------------
-# 9. BOS before/after (appendix).
-# ---------------------------------------------------------------------------
-def t_bos(matched):
-    """`matched` is [(current_report, archived_v1_report)] per shared layer."""
-    def mean(reports, fn):
-        return sum(fn(_pair(r)) for r in reports) / len(reports)
-
-    cur, arch = [c for c, _ in matched], [a for _, a in matched]
-    spec = [
-        ("Candidate edges", lambda p: p["n_candidate_edges"], "{:,.0f}", True),
-        (r"Improve reconstruction, \%", lambda p: 100 * p["reconstruction"]["frac_pass"],
-         "{:.0f}", True),
-        (r"Frequency-driven, \%", lambda p: 100 * p["freq_control"]["frac_freq_driven"],
-         "{:.1f}", True),
-        ("Mean frequency survival", lambda p: p["freq_control"]["mean_survival"], "{:.2f}", True),
-        ("Sibling redundancy", lambda p: p["sibling_redundancy"]["mean_redundancy"],
-         "{:.2f}", True),
-        ("Superparents flagged", lambda p: p["n_superparents"], "{:.1f}", True),
-        (r"Children with $\geq 2$ parents, \%",
-         lambda p: 100 * (p["degree"].get("poly_frac") if p["degree"].get("poly_frac") is not None
-                          else p["degree"]["n_multi_parented"]
-                          / max(p["degree"]["n_children_with_parent"], 1)), "{:.0f}", False),
-    ]
-    rows = []
-    for name, fn, fmt, shared in spec:
-        a, b = mean(arch, fn), mean(cur, fn)
-        rows.append([name, r"\checkmark" if shared else "--",
-                     fmt.format(a), fmt.format(b), rf"{b / a:.2f}$\times$" if a else "---"])
-    return table(
-        "bos", r"\textbf{One contaminating token position moved five of six metrics.} Means over "
-        rf"the {len(matched)} layers graded both before and after the fix, "
-        "block pair B0$\\rightarrow$B1, before and after excluding the "
-        "beginning-of-sequence position. BOS is an attention sink on which effectively every "
-        "feature fires; with 400 documents it gave every pair in the dictionary 400 joint firings "
-        r"against a support guard of $\mathrm{MIN\_JOINT} = 30$, so the guard admitted pairs that "
-        "never co-occur anywhere else. Every quantity computed from that one co-firing matrix "
-        "moved, and the one that is not --- a ratio over children that already have a parent --- "
-        "did not. \\textbf{The \\emph{before} column is withdrawn} and is reproduced only to size "
-        "the error. Agreement among detectors that share an input is much weaker evidence than "
-        "their number implies.",
-        ["Quantity", "Reads co-fire", "Before", "After", "Change"], rows, star=True)
-
-
 # Tables the manuscript no longer carries, on the mentor's reading: their content
 # belongs in prose, where a reader gets the reasoning rather than a grid to decode.
 # Section 2.5 now states the battery and its thresholds in text, Section 3.1 names
@@ -883,19 +839,7 @@ def build(dry: bool, internal: bool = False):
     tt = _json(C.OUT_DIR / "trained_toy_calibration.json")
     align = _json(C.OUT_DIR / "block_tree_alignment.json")
     pcfg = pcfg_runs()
-    # Archived v1 reports matched BY LAYER to the current ones: a layer graded
-    # only after the BOS fix has no counterpart and must not veto the pairs
-    # that do exist. `matched` carries (current, archived) per shared layer.
-    arch_by_L = {}
-    for p in sorted((C.HERE / "outputs_archive").glob("layer_*__v1__*/metrics_report.json")):
-        arch_by_L.setdefault(int(p.parent.name.split("__")[0].split("_")[1]), _json(p))
-    matched = [(r, arch_by_L[L]) for L, r in layers if L in arch_by_L]
-    # Two tables cite Table~\ref{tab:bos}. It is only emitted when the archived
-    # pre-BOS reports are present, so the citation has to be conditional too --
-    # otherwise a clone without outputs_archive/ compiles with a dangling ref
-    # printing '??', which is exactly the kind of quiet staleness this file
-    # exists to prevent.
-    has_bos = len(matched) >= 2
+    has_bos = False
 
     def add(slot, name, ok, why, fn, section=None):
         if name in WITHDRAWN and not internal:
@@ -943,10 +887,6 @@ def build(dry: bool, internal: bool = False):
     add("APP 4", "null", bool(second or pcfg), "measured pass rates + config"
         if (second or pcfg) else "needs at least one second_pass.json",
         lambda: t_null(layers, second, pcfg))
-    add("APP 5", "bos", has_bos,
-        f"{len(matched)} layers graded both before and after BOS exclusion"
-        if arch_by_L else "needs the pre-BOS reports in outputs_archive/",
-        lambda: t_bos(matched))
     n_mag = len(list((C.OUT_DIR / C.SOURCE_NAME).glob(
         "layer_*/edge_activation_magnitudes.json")))
     add("APP 6", "magnitudes", n_mag > 0,

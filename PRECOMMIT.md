@@ -134,7 +134,7 @@ Ruleset 2 (2026-09-26) merged `is_a` and `firing_only` into the hierarchy target
 It also added `PMI > 0` and the token-frequency check to `rule_hierarchy` the same day; the version stayed 2 and `MATRIX2` was rerun under it.
 Its toys are `hierarchy_overlap` and `hierarchy_orthogonal`, the ruleset-1 `only_isa` and `only_firing` worlds under new names, and `dense`, `frequency` and `topical`.
 Those three were rebuilt on 2026-09-27 from the ruleset-1 `only_superparent`, `only_frequency` and `only_topical` worlds with more copies of the same construction, because they held too few pairs: each dense parent has two children that never fire together (24 dense-parent edges), the frequency toy has 24 token groups of one frequent token id each (ids 1 to 24), and the topical toy 24 topics (48 look-alikes each).
-Rules and gates were renamed on 2026-09-23 without changing any decision, and the stored gate-era results (`MATRIX`, `MATRIX-P3`) were renamed with them; the old names are in git history and in `outputs_archive/gate_era_original_names.tar` on soar-gpu.
+Rules and gates were renamed on 2026-09-23 without changing any decision, and the stored gate-era results (`MATRIX`, `MATRIX-P3`) were renamed with them; the old names are in git history.
 Schema-2 results predate the gate rules and keep their own names.
 `gate_contains`, one-way containment and the Gemma pipeline's cross-block edge, was added at the same time; no rule reads it yet.
 

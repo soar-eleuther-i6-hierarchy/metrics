@@ -63,7 +63,7 @@ EXPECTED: dict[str, tuple[str, tuple[str, ...]]] = {
         "50444bb187d218d7", ("calibration_toy_tree_recovered",),
     ),
     "synthetic_toy_calibration.json": (
-        "8d9718f64200ea5c", ("calibration_synthetic_toy_scorecard",),
+        "e47baa98fe0874ef", ("calibration_synthetic_toy_scorecard",),
     ),
 }
 

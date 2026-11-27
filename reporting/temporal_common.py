@@ -1,7 +1,7 @@
-"""Shared helpers for the Temporal SAE and Priors-in-Time report generators.
+"""Shared helpers for the Temporal SAE report generator.
 
-Both read the frozen run results rather than the prose written about them: `toy-temporal/`
-for the toy runs, and `gemma-2-2b-tsae/`, `gemma-2-2b-pit/` and `gemma-2-2b/` for the released
+Reads the frozen run results rather than the prose written about them: `toy-temporal/`
+for the toy runs, and `gemma-2-2b-tsae/` and `gemma-2-2b/` for the released
 checkpoints. A generator that read a findings file would make the paper agree with our summary
 rather than with the run.
 
@@ -23,7 +23,6 @@ OUT = HERE.parent / "outputs"
 # intention rather than the contents: it held Matryoshka baselines too, and Matryoshka is
 # not temporal. A layout that is an exception is the one that gets forgotten first.
 TSAE = OUT / "gemma-2-2b-tsae" / "layer_12"
-PIT = OUT / "gemma-2-2b-pit" / "layer_12"
 MSAE = OUT / "gemma-2-2b" / "layer_12"
 TOY = OUT / "toy-temporal"
 DATA = TOY   # kept so callers that only read toy files need no change
@@ -45,11 +44,6 @@ TODO = "TODO(caption, human-written). {}"
 def toy_tsae() -> dict:
     """Temporal SAE toy runs, keyed by tree."""
     return json.loads((TOY / "tsae_results.json").read_text())["cells"]
-
-
-def toy_pit() -> dict:
-    """Priors in Time toy runs, keyed by condition."""
-    return json.loads((TOY / "priors_in_time_results.json").read_text())["cells"]
 
 
 # Guards that a metrics report must record before it may be used. A report written

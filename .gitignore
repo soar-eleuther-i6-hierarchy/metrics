@@ -18,6 +18,7 @@ venv/
 *.egg-info/
 .pytest_cache/
 outputs/*.log
+outputs/**/*.log
 
 # Stage-01 tensor caches (~700 MB/layer). Hosted on the Hub instead, see README:
 # huggingface.co/datasets/soar-eleuther-i6-hierarchy/experiment_0-stats
@@ -40,7 +41,6 @@ toygen/*.html
 toygen/DESIGN.md
 tests_local/
 outputs_local/
-outputs_archive/
 design_studies/
 synthdict/tests
 

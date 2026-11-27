@@ -2200,99 +2200,6 @@ def in_block_relations(runs):
 
 
 # ---------------------------------------------------------------------------
-# 9a. The battery's own failure mode. Five metrics read the same co-firing matrix
-#     and one contaminating token position moved all of them at once; the sixth
-#     is a ratio over children that already have a parent, and did not move.
-#     Built from the v1 reports kept in outputs_archive/ against the current ones.
-# ---------------------------------------------------------------------------
-def shared_input_moved_every_metric(layers):
-    import math
-    ARCH = C.HERE / "outputs_archive"
-    # Paired BY LAYER, not by count. A layer graded after the BOS fix (layer 1)
-    # has no archived v1 counterpart, and requiring the two lists to be the same
-    # length made one new layer silently kill this figure -- the comparison is
-    # per-layer, so it should simply run on the layers that have both versions.
-    matched = []
-    for L, rep in layers:
-        hits = sorted(ARCH.glob(f"layer_{L:02d}__v1__*/metrics_report.json"))
-        if hits:
-            matched.append((rep, _json(hits[0])))
-    if len(matched) < 2:
-        raise SystemExit("fewer than two layers have an archived v1 counterpart")
-    cur, v1 = [c for c, _ in matched], [a for _, a in matched]
-
-    def mean(reports, fn):
-        return sum(fn(_pair(r, "0->1")) for r in reports) / len(reports)
-
-    # (label, accessor, reads the co-firing matrix?)
-    rows = [
-        ("frequency-driven edges, %", lambda p: 100 * p["freq_control"]["frac_freq_driven"], True),
-        ("improve reconstruction, %", lambda p: 100 * p["reconstruction"]["frac_pass"], True),
-        ("candidate edges", lambda p: p["n_candidate_edges"], True),
-        ("sibling redundancy", lambda p: p["sibling_redundancy"]["mean_redundancy"], True),
-        ("mean frequency survival", lambda p: p["freq_control"]["mean_survival"], True),
-        ("superparents flagged", lambda p: p["n_superparents"], True),
-        ("multi-parenting, %",
-         lambda p: 100 * (p["degree"].get("poly_frac") if p["degree"].get("poly_frac") is not None
-                          else p["degree"]["n_multi_parented"] / max(p["degree"]["n_children_with_parent"], 1)),
-         False),
-    ]
-    data = [(lab, mean(v1, fn), mean(cur, fn), shared) for lab, fn, shared in rows]
-    data.sort(key=lambda t: abs(math.log2(max(t[2], 1e-9) / max(t[1], 1e-9))))
-
-    fig, ax = plt.subplots(figsize=(9.4, 4.8))
-    y = np.arange(len(data))
-    fold = [math.log2(max(b, 1e-9) / max(a, 1e-9)) for _, a, b, _ in data]
-    ax.barh(y, fold, height=0.6,
-            color=[CAT[3] if sh else GOOD for *_, sh in data])
-    # The left-hand value of each pair is a WITHDRAWN number. It is plotted to
-    # size the error, never as a result -- so it is drawn in the muted ink used
-    # for annotation and the surviving value is in body ink, and the axis says
-    # which is which. Withdrawn numbers come back by being readable next to live
-    # ones; this is the whole reason those two hand-built pages were archived.
-    for i, ((lab, a, b, sh), f) in enumerate(zip(data, fold)):
-        fmt = (lambda v: f"{v:,.0f}") if max(a, b) > 20 else (lambda v: f"{v:.2f}")
-        # The pair always reads withdrawn → current, left to right, whichever side
-        # of zero the bar ends on. Anchoring both parts to the bar's end and
-        # flipping only the alignment put them in the wrong order on negative bars.
-        right = f >= 0
-        gap, ch = 0.30, 0.40                     # data units; ch ≈ one character
-        tail = f"→ {fmt(b)}"
-        if right:
-            x0 = f + gap
-            ax.annotate(fmt(a), (x0, i), ha="left", va="center",
-                        fontsize=8.5, color="#B0B4BB")
-            ax.annotate(tail, (x0 + ch * (len(fmt(a)) + 1), i), ha="left", va="center",
-                        fontsize=8.5, color=INK, fontweight="bold")
-        else:
-            x0 = f - gap
-            ax.annotate(tail, (x0, i), ha="right", va="center",
-                        fontsize=8.5, color=INK, fontweight="bold")
-            ax.annotate(fmt(a), (x0 - ch * (len(tail) + 1), i), ha="right", va="center",
-                        fontsize=8.5, color="#B0B4BB")
-    ax.axvline(0, color=INK, lw=1)
-    ax.set_yticks(y)
-    ax.set_yticklabels([lab for lab, *_ in data], fontsize=9)
-    ax.set_xlabel(f"log₂ change when the contaminating token position is removed, "
-                  f"mean over the {len(matched)} layers graded both before and after\n"
-                  "each pair reads  withdrawn → current")
-    ax.set_xlim(min(fold) - 4.2, max(fold) + 4.2)
-    ax.set_ylim(-0.7, len(data) - 0.3)
-    ax.legend(handles=[
-        plt.Rectangle((0, 0), 1, 1, color=CAT[3], label="reads the co-firing matrix"),
-        plt.Rectangle((0, 0), 1, 1, color=GOOD,
-                      label="does not — a ratio over children that already have a parent"),
-    ], fontsize=8.5, frameon=False, loc="lower left")   # inside: the far left is empty
-    _title(ax, "Six metrics designed as independent detectors moved together",
-           "BOS is an attention sink, so with 400 documents every pair in the dictionary was "
-           "handed 400 joint firings against a guard set at 30. Five of these read that one "
-           "matrix; all five moved. The sixth does not, and did not.", width=92)
-    ax.grid(True, axis="x", alpha=0.12)
-    ax.set_axisbelow(True)
-    return _finish(fig, ax, "shared_input_moved_every_metric")
-
-
-# ---------------------------------------------------------------------------
 # 9b. The premise, tested. The project's motivating observation was that gemma's
 #     superparents "mostly track high-frequency tokens (spaces, punctuation,
 #     'the')". Two per-edge diagnostics separate that from the alternative, and
@@ -3213,15 +3120,6 @@ def build(dry: bool) -> tuple[list[str], list[tuple[str, str]]]:
         f"{len(layers)} gemma + {len(pcfg)} PCFG layer reports"
         if layers else "needs gemma metrics_report.json",
         lambda: multiparenting_by_layer(layers, [(n, r) for n, r, _ in pcfg]))
-    # Matched BY LAYER: a layer graded only after the BOS fix has no v1
-    # counterpart and must not veto the figure for the layers that do.
-    arch_L = {int(p.parent.name.split("__")[0].split("_")[1])
-              for p in (C.HERE / "outputs_archive").glob("layer_*__v1__*/metrics_report.json")}
-    n_match = sum(1 for L, _ in layers if L in arch_L)
-    run("shared_input_moved_every_metric", n_match >= 2,
-        f"{n_match} layers graded both before and after BOS exclusion" if n_match
-        else "needs the pre-BOS reports in outputs_archive/",
-        lambda: shared_input_moved_every_metric(layers))
     run("base_rate_vs_frequency_capture", len(layers) >= 1,
         f"{len(layers)} gemma layer reports" if layers else "needs gemma metrics_report.json",
         lambda: base_rate_vs_frequency_capture(layers))
@@ -3618,21 +3516,6 @@ def _captions():
             "colours. The frequency control is nearly silent in the top block pair and rises "
             "sharply in the deeper ones.")
 
-    arch = sorted((C.HERE / "outputs_archive").glob("layer_*__v1__*/metrics_report.json"))
-    if arch and lay:
-        d["shared_input_moved_every_metric"] = (
-            f"Change in each metric, averaged over the {_spell(len(lay))} layers, when a single contaminating "
-            "token position is excluded from the corpus. The beginning-of-sequence token is an "
-            "attention sink on which effectively every feature fires; with "
-            f"{C.N_DOCS} documents it handed every pair in the dictionary {C.N_DOCS} joint "
-            f"firings against a support guard set at {C.MIN_JOINT}, so the guard admitted pairs "
-            "that never co-occur anywhere else. Five of these "
-            "six quantities are computed from that one co-firing matrix, and all five moved. The "
-            "sixth, multi-parenting, is a ratio over children that already have a parent, does "
-            "not read the matrix, and did not move. Agreement among detectors that share an "
-            r"input is far weaker evidence than their number implies. The grey value "
-            "in each pair is the withdrawn one, plotted to size the error and not as a result.")
-
     toy = _json(C.OUT_DIR / "synthetic_toy_calibration.json")
     if toy:
         d["calibration_synthetic_toy_scorecard"] = (
@@ -3984,7 +3867,7 @@ def _captions():
             "left panel only.")
         d["calibration_reverse_coverage"] = (
             r"\textbf{What the first gate proposes, and the one true edge it cannot.} "
-            "The reverse-coverage matrix $R = $ co-fire\,/\,child firing for every "
+            r"The reverse-coverage matrix $R = $ co-fire\,/\,child firing for every "
             f"parent--child pair in the hand-built world, with the ground truth drawn on "
             rf"top of it. Coverage keeps a pair when $R \geq \tau = {C.EDGE_TAU}$, which "
             f"proposes {len(world['candidates'])} of the "
@@ -4305,9 +4188,6 @@ TEX_ORDER = [
      "The bottleneck-hijacking hypothesis, tested"),
     ("APP 3", "superparent_fanout_vs_firing", False,
      "Why a parent that fires often enough clears the coverage bar for nothing.", None),
-    ("APP 4", "shared_input_moved_every_metric", True,
-     "Six metrics designed as independent detectors failed together.",
-     "What this says about metric batteries"),
     ("APP 5", "sres_null_rate_vs_dictionary_size", False,
      "A top-$k$ rank rule is only as strict as the dictionary is large.", None),
     ("APP 6", "in_block_relations", True,
@@ -4434,20 +4314,19 @@ CLAIMS = {
     "metrics_result_mid_layers": "every metric at one fixed depth per source, so the axis carries architecture and not depth",
     "multiparenting_by_layer": "the graph is not a tree — the one claim BOS exclusion left standing",
     "superparent_fanout_vs_firing": "the superparent gate reads fan-out; firing rate is handled per edge",
-    "calibration_synthetic_toy_scorecard": "every metric scored against a known tree, plus two demonstrated blind spots",
+    "calibration_synthetic_toy_scorecard": "every metric scored against a known tree, plus three demonstrated blind spots",
     "calibration_toy_world_before_after": "which gate removed which injected pathology, on the world where the answer was fixed first",
     "calibration_toy_world_gate_verdicts": "the same gate verdicts in one panel — blocks as rows, the declared world kept as the faded edges",
     "calibration_trained_toy_recovery": "the same tree after a real training run, and the nesting control",
     "calibration_toy_tree_recovered": "the tree drawn: which edges the metrics returned, and which features were never learned",
     "cross_source_funnel_shares": "one unchanged metric set across two SAE sources",
-    "shared_input_moved_every_metric": "five of six metrics share an input and failed together — the battery's own failure mode",
     "base_rate_vs_frequency_capture": "the over-connection is base rate, not frequency capture — the hypothesis's premise, tested",
     "in_block_relations": "same-level structure concentrates in B0 on both sources, read as a per-pair rate",
     "sres_null_rate_vs_dictionary_size": "a top-k rank rule is only as strict as D is large",
     "calibration_toy_corpus_firing": "the corpus the Tier-1 calibration runs on — firing per feature, and where the token mass sits",
     "calibration_reverse_coverage": "what reverse coverage proposes at full resolution, and the true edge it structurally cannot",
     "calibration_gate_funnel_by_role": "what each composed gate removes, counted by the structure it was planted as",
-    "calibration_seed_sweep": "the Tier-1 scorecard re-run per seed — whether 14/14 is a result or one draw",
+    "calibration_seed_sweep": "the Tier-1 scorecard re-run per seed — whether 17/17 is a result or one draw",
     "tangle_lives_in_top_block_pair": "every metric, every column, on both sources with one untuned instrument",
     "cross_source_layer_response": "the shape of B0→B1 is the same on both base models at the layers both graded; its strength is not",
     "cross_source_alignment_check": "which alignment across two models of different depth the data prefers — block index or relative depth",

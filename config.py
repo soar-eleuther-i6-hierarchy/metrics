@@ -287,49 +287,6 @@ def scope_line(total_tokens=None, bold=("**", "**"), sep="　·　", n_docs=None
 # iterate over this list.
 NAV_LAYERS = [1, 3, 6, 12, 18, 24]
 
-# --- keeping previous runs -------------------------------------------------
-# A run writes into a FIXED path (outputs/<source>/layer_NN/) because the reports and
-# figures find it by name. So a
-# rerun would otherwise replace the previous run's numbers with no trace. This
-# takes a dated copy first. Copy, not move, so the outputs stay whole even if the
-# run dies.
-#
-# Gitignored since 23 Oct 2026: it is a local safety copy, not a result. Old
-# versions of tracked outputs are in git history (and on the `backup` branch).
-ARCHIVE_DIR = HERE / "outputs_archive"
-
-# Never archived. Two different reasons, both worth stating.
-#
-# exp0_stats.pt / token_cache / figures: too big to keep per run. The ~700 MB
-# cache is on the Hub and the token cache is rebuildable from it.
-#
-# feature_labels.json / npedia_labels_cache.json: not run output at all. They are
-# Neuronpedia's labels for this layer's SAE, a property of the dictionary, and
-# nothing we compute touches them -- so an archived copy is byte-identical to the
-# live one and archives nothing. Left in, they were 9.8 MB of the archive's 11 MB.
-ARCHIVE_SKIP = ("*.pt", "token_cache", "figures",
-                "feature_labels.json", "npedia_labels_cache.json")
-
-
-def archive_run_dir(stamp: str) -> "Path | None":
-    """Copy this layer's current artifacts to ARCHIVE_DIR/layer_NN__<stamp>/.
-
-    `stamp` is passed in rather than read from the clock here, so the caller
-    decides the run's identity and every stage of one run can share it.
-    Returns the archive path, or None when there is nothing to keep yet.
-    """
-    import shutil
-
-    if not RUN_DIR.exists() or not any(RUN_DIR.iterdir()):
-        return None
-    dest = ARCHIVE_DIR / f"{RUN_DIR.name}__{stamp}"
-    if dest.exists():
-        return dest
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(RUN_DIR, dest, ignore=shutil.ignore_patterns(*ARCHIVE_SKIP))
-    return dest
-
-
 EXP0_STATS_PATH = RUN_DIR / "exp0_stats.pt"          # written by collect_statistics.py
 METRICS_JSON_PATH = RUN_DIR / "metrics_report.json"  # written by run_metrics.py
 METRICS_MD_PATH = RUN_DIR / "metrics_report.md"      # written by run_metrics.py
@@ -338,10 +295,6 @@ METRICS_MD_PATH = RUN_DIR / "metrics_report.md"      # written by run_metrics.py
 # hosted on the Hub instead. A fresh clone has no exp0_stats.pt, so every consumer
 # points at both ways to get one: download it, or recompute it.
 HF_STATS_DATASET = "soar-eleuther-i6-hierarchy/experiment_0-stats"
-
-# The source this site is generated from. Absolute, so it is the one nav link
-# whose depth does not matter, and the only one that leaves the site.
-REPO_URL = "https://github.com/soar-eleuther-i6-hierarchy/metrics"
 
 
 def missing_stats_msg() -> str:
