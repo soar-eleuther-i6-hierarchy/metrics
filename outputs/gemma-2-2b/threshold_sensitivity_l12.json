@@ -1,0 +1,185 @@
+{
+  "operating_point": {
+    "tau": 0.5,
+    "min_fire": 20,
+    "min_joint": 30,
+    "delta": 0.01,
+    "gamma": 0.5
+  },
+  "models": {
+    "matryoshka_gemma_l12": {
+      "tau": {
+        "0.1": {
+          "candidates": 12690,
+          "accepted_pre_probe": 2722,
+          "chance_share_pmi_lt_0_5": 0.6532
+        },
+        "0.5": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "0.95": {
+          "candidates": 543,
+          "accepted_pre_probe": 306,
+          "chance_share_pmi_lt_0_5": 1.0
+        }
+      },
+      "min_fire": {
+        "5": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "20": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "200": {
+          "candidates": 1344,
+          "accepted_pre_probe": 706,
+          "chance_share_pmi_lt_0_5": 0.7493
+        }
+      },
+      "min_joint": {
+        "0": {
+          "candidates": 1475,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "30": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "100": {
+          "candidates": 1401,
+          "accepted_pre_probe": 741,
+          "chance_share_pmi_lt_0_5": 0.7544
+        }
+      },
+      "delta": {
+        "0.0": {
+          "candidates": 1473,
+          "accepted_pre_probe": 1347,
+          "chance_share_pmi_lt_0_5": 0.7728
+        },
+        "0.01": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "0.1": {
+          "candidates": 1473,
+          "accepted_pre_probe": 12,
+          "chance_share_pmi_lt_0_5": 0.75
+        }
+      },
+      "gamma": {
+        "0.0": {
+          "candidates": 1473,
+          "accepted_pre_probe": 794,
+          "chance_share_pmi_lt_0_5": 0.7343
+        },
+        "0.5": {
+          "candidates": 1473,
+          "accepted_pre_probe": 771,
+          "chance_share_pmi_lt_0_5": 0.7562
+        },
+        "0.75": {
+          "candidates": 1473,
+          "accepted_pre_probe": 751,
+          "chance_share_pmi_lt_0_5": 0.7723
+        }
+      }
+    },
+    "tsae_gemma_l12": {
+      "tau": {
+        "0.1": {
+          "candidates": 4728,
+          "accepted_pre_probe": 2004,
+          "chance_share_pmi_lt_0_5": 0.006
+        },
+        "0.5": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "0.95": {
+          "candidates": 347,
+          "accepted_pre_probe": 267,
+          "chance_share_pmi_lt_0_5": 0.0
+        }
+      },
+      "min_fire": {
+        "5": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "20": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "200": {
+          "candidates": 172,
+          "accepted_pre_probe": 163,
+          "chance_share_pmi_lt_0_5": 0.0
+        }
+      },
+      "min_joint": {
+        "0": {
+          "candidates": 3902,
+          "accepted_pre_probe": 2670,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "30": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "100": {
+          "candidates": 236,
+          "accepted_pre_probe": 212,
+          "chance_share_pmi_lt_0_5": 0.0
+        }
+      },
+      "delta": {
+        "0.0": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1191,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "0.01": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "0.1": {
+          "candidates": 1621,
+          "accepted_pre_probe": 211,
+          "chance_share_pmi_lt_0_5": 0.0
+        }
+      },
+      "gamma": {
+        "0.0": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1278,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "0.5": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1171,
+          "chance_share_pmi_lt_0_5": 0.0
+        },
+        "0.75": {
+          "candidates": 1621,
+          "accepted_pre_probe": 1086,
+          "chance_share_pmi_lt_0_5": 0.0
+        }
+      }
+    }
+  }
+}

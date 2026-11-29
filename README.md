@@ -20,9 +20,9 @@ Hierarchical Sparse Autoencoder (SAE) variants — notably **Matryoshka SAEs** a
 | [`toygen/`](toygen/) | Synthetic concept-world generators (`hierarchy_overlap`, `hierarchy_orthogonal`, `dense`, `frequency`, `topical`). |
 | [`synthdict/`](synthdict/) | Synthetic dictionary construction, non-negative least-squares (NNLS) activation fitting, and controlled injection of absorption, splitting, and composition. |
 | [`scoring/`](scoring/) | Rule evaluation (`H_r`, `C_r`, `D_r`, `F_r`), Wilson 95% confidence intervals, and SAEBench baselines. |
-| [`validation/`](validation/) | Calibration and audit scripts: `calibrate_on_synthetic_toy.py` (17/17 scorecard rows), `calibrate_on_trained_toy.py`, `sparsity_sweep_gemma_l12.py` ($L_0 = 90.6 \to 40.0 \to 20.0$ sweep across `B0->B1..B3->B4`), `check_superparents_domains_positions.py` (`#44` and `#114` across 11 domains and 1,024-token contexts), `qualitative_check.py`, and `threshold_sweep.py`. |
+| [`validation/`](validation/) | Calibration and audit scripts: `calibrate_on_synthetic_toy.py` (synthetic pathology calibration), `calibrate_on_trained_toy.py`, `probe_trained_toys.py` (unit-norm vs. raw $S_{\text{res}}$ on trained 20-feature toys), `sparsity_sweep_gemma_l12.py` ($L_0 = 90.6 \to 40.0 \to 20.0$ sweep across `B0->B1..B3->B4`), `check_superparents_domains_positions.py` (`#44` and `#114` across 11 domains and 1,024-token contexts), `qualitative_check.py`, and `threshold_sweep.py`. |
 | [`reporting/`](reporting/) | Reproducible generators for paper tables and figures (`make_pure_metrics.py`, `make_survival_funnel.py`, `make_tsae_report.py`, `make_report_figures.py`, `make_report_tables.py`). |
-| [`outputs/`](outputs/) | Frozen per-run JSON reports (`metrics_report.json`, `second_pass.json`, `sparsity_sweep_l0_91_40_20.json`, `superparents_44_114_domains_positions.json`, `sample_size_48k_vs_97k.json`), calibration scorecards, threshold sweeps, and generated figures (`outputs/paper_figuers/`). |
+| [`outputs/`](outputs/) | Frozen per-run JSON reports (`metrics_report.json`, `second_pass.json`, `sparsity_sweep_l0_91_40_20.json`, `superparents_44_114_domains_positions.json`, `sample_size_48k_vs_97k.json`, `threshold_sensitivity_l12.json`, `toy-temporal/toy_probe/`), calibration suites, threshold sweeps, and generated figures (`outputs/paper_figuers/`). |
 | [`tests/`](tests/) | Offline unit tests, source-agnostic pipeline checks, rule verification, and closed-form mathematical checks. |
 | [`PRECOMMIT.md`](PRECOMMIT.md) | Pre-committed metric definitions, rule thresholds, and synthetic benchmark specifications. |
 
@@ -42,7 +42,7 @@ pytest -q
 ### 1. Offline calibrations & committed report figures (CPU, no GPU required)
 
 ```bash
-# Run the 17/17 synthetic calibration scorecard
+# Run the synthetic pathology calibration suite
 python3 validation/calibrate_on_synthetic_toy.py
 
 # Regenerate survival funnels, pure-metrics tables, and report figures from committed JSONs

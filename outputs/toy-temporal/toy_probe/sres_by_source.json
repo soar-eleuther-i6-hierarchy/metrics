@@ -1,0 +1,67 @@
+{
+ "matryoshka_toy": {
+  "label": "Matryoshka, toy",
+  "n": 9,
+  "median": 0.4736452361096366,
+  "q25": 0.46470330879017085,
+  "q75": 0.4816726880885822
+ },
+ "tsae_toy": {
+  "label": "T-SAE, toy (3 seeds)",
+  "n": 28,
+  "median": 0.4848435566139547,
+  "q25": 0.4772384883032628,
+  "q75": 0.48712723027129695
+ },
+ "matryoshka_pcfg": {
+  "label": "Matryoshka, PCFG (12 runs)",
+  "n": 1694,
+  "median": 0.007912069380001337,
+  "q25": -0.004947941547625066,
+  "q75": 0.030265491040869792
+ },
+ "matryoshka_gemma": {
+  "label": "Matryoshka, gemma-2-2b L12",
+  "n": 1111,
+  "median": 0.006581061519682407,
+  "q25": -0.0008897449588403106,
+  "q75": 0.019796635024249554
+ },
+ "tsae_gemma": {
+  "label": "T-SAE, gemma-2-2b L12",
+  "n": 1318,
+  "median": 0.2681392729282379,
+  "q25": 0.14693213999271393,
+  "q75": 0.3628516048192978
+ },
+ "decoder_norms": {
+  "matryoshka_gemma": [
+   0.9999995827674866,
+   1.0000003576278687
+  ],
+  "tsae_gemma": [
+   0.9999992847442627,
+   1.000000238418579
+  ],
+  "pcfg_note": "PCFG divided by each run's own w_dec.pt row norms"
+ },
+ "pcfg_raw_median": 0.01185407442972064,
+ "toy_raw_median": {
+  "matryoshka_toy": 1.1825994935956314,
+  "tsae_toy": 0.21157560274882986
+ },
+ "toys": {
+  "matryoshka_toy": {
+   "candidates_true": 9,
+   "candidates_false": 0,
+   "non_candidates": 18,
+   "candidates_raw": 9
+  },
+  "tsae_toy": {
+   "candidates_true": 26,
+   "candidates_false": 2,
+   "non_candidates": 50,
+   "candidates_raw": 28
+  }
+ }
+}
