@@ -289,18 +289,23 @@ EXP0_STATS_PATH = RUN_DIR / "exp0_stats.pt"          # written by collect_statis
 METRICS_JSON_PATH = RUN_DIR / "metrics_report.json"  # written by run_metrics.py
 METRICS_MD_PATH = RUN_DIR / "metrics_report.md"      # written by run_metrics.py
 
-# The ~700 MB/layer stats caches are too big for git, so they are gitignored and
+# The ~400 MB/layer stats caches are too big for git, so they are gitignored and
 # hosted on the Hub instead. A fresh clone has no exp0_stats.pt, so every consumer
 # points at both ways to get one: download it, or recompute it.
+# HF_STATS_PREFIX holds the files the committed gemma-2-2b reports were computed
+# from (layers 1, 3, 6, 12, 18, 24). The dataset's older top-level and v2/ folders
+# are earlier runs and do not reproduce the committed reports.
 HF_STATS_DATASET = "soar-eleuther-i6-hierarchy/experiment_0-stats"
+HF_STATS_PREFIX = "paper"
 
 
 def missing_stats_msg() -> str:
     """Error text for the metric scripts when exp0_stats.pt isn't there yet."""
+    src = f"{HF_STATS_PREFIX}/{RUN_DIR.name}"
     return (
         f"missing {EXP0_STATS_PATH}\n"
-        f"  download it:  hf download {HF_STATS_DATASET} --repo-type dataset "
-        f'--include "{RUN_DIR.name}/*" --local-dir {RUN_DIR.parent}/\n'
+        f"  download it:  hf download {HF_STATS_DATASET} {src}/exp0_stats.pt --repo-type dataset "
+        f"--local-dir /tmp/exp0 && mv /tmp/exp0/{src}/exp0_stats.pt {EXP0_STATS_PATH}\n"
         f"  or rebuild it: EXP0_LAYER={LAYER} python3 collect_statistics.py"
     )
 

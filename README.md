@@ -61,7 +61,14 @@ python3 -m reporting.make_report_figures
 
 ### 2. Full LLM / SAE evaluation & sparsity sweep (`collect_statistics.py` → `run_metrics.py` → `run_token_metrics.py`)
 
-Per-layer cached activation tensors (`exp0_stats.pt` and `token_cache/`, ~700 MB per layer) are excluded from Git by size; all downstream JSON summaries are committed in `outputs/`.
+Per-layer statistics (`exp0_stats.pt`, ~400 MB per layer) and token caches are excluded from Git by size; all downstream JSON summaries are committed in `outputs/`. The statistics behind the committed gemma-2-2b reports are on the Hub under `paper/`:
+
+```bash
+# one layer, into the path the scripts expect (layers 01, 03, 06, 12, 18, 24)
+hf download soar-eleuther-i6-hierarchy/experiment_0-stats paper/layer_12/exp0_stats.pt \
+    --repo-type dataset --local-dir /tmp/exp0
+mv /tmp/exp0/paper/layer_12/exp0_stats.pt outputs/gemma-2-2b/layer_12/
+```
 
 ```bash
 # Run the full pipeline on Gemma-2-2B layer 12 (set EXP0_B3B4=1 to include B3->B4)
