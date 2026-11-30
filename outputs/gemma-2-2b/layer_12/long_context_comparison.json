@@ -1,0 +1,84 @@
+{
+  "Matryoshka, 128-token docs (paper)": {
+    "tokens": 48571,
+    "candidates": 1473,
+    "median_parent_rate": 0.946223054909308,
+    "median_pmi": 0.029743648288023145,
+    "share_at_chance_pmi_below_0.5": 0.7589952477936185,
+    "median_sres_probe_scored": 0.006581061519682407,
+    "n_probe_scored": 1111,
+    "funnel_counts_5_stages": [
+      1473,
+      355,
+      329,
+      188,
+      16
+    ],
+    "valid_share": 0.010862186014935505,
+    "children_with_2plus_parents_among_candidates": 0.9973822236061096,
+    "latent_44_firing_rate": 0.987585184575158,
+    "latent_44_children_R_ge_0.5": 382,
+    "latent_114_firing_rate": 0.946223054909308,
+    "latent_114_children_R_ge_0.5": 380,
+    "active_B1_latents": 382
+  },
+  "Matryoshka, 1,024-token docs": {
+    "tokens": 96807,
+    "candidates": 1365,
+    "median_parent_rate": 0.6677926183023954,
+    "median_pmi": 0.150913990020964,
+    "share_at_chance_pmi_below_0.5": 0.7106227106227107,
+    "median_sres_probe_scored": 0.0043473392724990845,
+    "n_probe_scored": 1040,
+    "funnel_counts_5_stages": [
+      1365,
+      395,
+      372,
+      246,
+      9
+    ],
+    "valid_share": 0.006593406593406593,
+    "children_with_2plus_parents_among_candidates": 0.9947780966758728,
+    "latent_44_firing_rate": 0.9944012313159173,
+    "latent_44_children_R_ge_0.5": 384,
+    "latent_114_firing_rate": 0.36382699598169554,
+    "latent_114_children_R_ge_0.5": 11,
+    "active_B1_latents": 384
+  },
+  "T-SAE, 128-token docs (paper)": {
+    "tokens": 48571,
+    "candidates": 1621,
+    "median_parent_rate": 0.008708900372650347,
+    "median_pmi": 4.359805892633652,
+    "share_at_chance_pmi_below_0.5": 0.0,
+    "median_sres_probe_scored": 0.2681392729282379,
+    "n_probe_scored": 1318,
+    "funnel_counts_5_stages": [
+      1621,
+      1621,
+      1191,
+      1171,
+      555
+    ],
+    "valid_share": 0.34238124614435533,
+    "children_with_2plus_parents_among_candidates": 0.2873210608959198
+  },
+  "T-SAE, 1,024-token docs": {
+    "tokens": 96807,
+    "candidates": 3375,
+    "median_parent_rate": 0.008646068982614894,
+    "median_pmi": 4.332718637336951,
+    "share_at_chance_pmi_below_0.5": 0.0,
+    "median_sres_probe_scored": 0.2363004982471466,
+    "n_probe_scored": 2903,
+    "funnel_counts_5_stages": [
+      3375,
+      3375,
+      2655,
+      2379,
+      1178
+    ],
+    "valid_share": 0.34903703703703703,
+    "children_with_2plus_parents_among_candidates": 0.375786155462265
+  }
+}

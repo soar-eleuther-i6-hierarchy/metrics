@@ -55,3 +55,6 @@ synthdict/*.md
 # Sibling repos (MEETING_NOTES/, PCFG/, sae-training/) live BESIDE experiment_0,
 # not inside it — nothing to ignore here. Tier-2 calibration finds the
 # sae-training clone at ../sae-training or via EXP0_SAE_TRAINING.
+
+# Intermediate runs of the robustness checks (validation/extra_runs_paths.py)
+outputs/extra_runs/

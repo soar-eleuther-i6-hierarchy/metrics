@@ -16,13 +16,12 @@ Hierarchical Sparse Autoencoder (SAE) variants — notably **Matryoshka SAEs** a
 | Path | Description |
 | --- | --- |
 | [`metrics/`](metrics/) | Core per-edge and neighbourhood metrics: reverse/forward coverage (`coverage.py`), PMI independence null (`independence_null.py`), rare-token survival (`token_control.py`), single-latent ablation gain (`reconstruction.py`), linear-probe $S_{\text{res}}$ alignment (`sres.py`), out-degree & dense-parent detection (`outdegree.py`), sibling redundancy (`sibling_redundancy.py`), joint-child coverage & energy share (`joint_child.py`), in-block containment (`in_block.py`), and pre-committed binary rules (`metrics/rules/`). |
-| [`metrics_v2/`](metrics_v2/) | Grouped structure vs. pathology interface over the core metric functions, including feature-splitting detectors. |
 | [`toygen/`](toygen/) | Synthetic concept-world generators (`hierarchy_overlap`, `hierarchy_orthogonal`, `dense`, `frequency`, `topical`). |
 | [`synthdict/`](synthdict/) | Synthetic dictionary construction, non-negative least-squares (NNLS) activation fitting, and controlled injection of absorption, splitting, and composition. |
 | [`scoring/`](scoring/) | Rule evaluation (`H_r`, `C_r`, `D_r`, `F_r`), Wilson 95% confidence intervals, and SAEBench baselines. |
-| [`validation/`](validation/) | Calibration and audit scripts: `calibrate_on_synthetic_toy.py` (synthetic pathology calibration), `calibrate_on_trained_toy.py`, `probe_trained_toys.py` (unit-norm vs. raw $S_{\text{res}}$ on trained 20-feature toys), `sparsity_sweep_gemma_l12.py` ($L_0 = 90.6 \to 40.0 \to 20.0$ sweep across `B0->B1..B3->B4`), `check_superparents_domains_positions.py` (`#44` and `#114` across 11 domains and 1,024-token contexts), `qualitative_check.py`, and `threshold_sweep.py`. |
-| [`reporting/`](reporting/) | Reproducible generators for paper tables and figures (`make_pure_metrics.py`, `make_survival_funnel.py`, `make_tsae_report.py`, `make_report_figures.py`, `make_report_tables.py`). |
-| [`outputs/`](outputs/) | Frozen per-run JSON reports (`metrics_report.json`, `second_pass.json`, `sparsity_sweep_l0_91_40_20.json`, `superparents_44_114_domains_positions.json`, `sample_size_48k_vs_97k.json`, `threshold_sensitivity_l12.json`, `toy-temporal/toy_probe/`), calibration suites, threshold sweeps, and generated figures (`outputs/paper_figuers/`). |
+| [`validation/`](validation/) | Calibration and robustness checks: `calibrate_on_synthetic_toy.py`, `calibrate_on_trained_toy.py`, `probe_trained_toys.py` (unit-norm vs. raw $S_{\text{res}}$ on the trained toys), `sparsity_sweep_gemma_l12.py` ($L_0 = 90.6 \to 40.0 \to 20.0$ across `B0->B1..B3->B4`), `check_jumprelu_threshold.py`, `flat_sae_baseline.py`, `long_context_rerun.py`, `pcfg_matched_tsae.py`, `check_superparents_domains_positions.py` (`#44` and `#114` across 11 domains and 1,024-token contexts) and `threshold_sweep.py`. See [`validation/README.md`](validation/README.md). |
+| [`reporting/`](reporting/) | Generators for the paper figures: `make_survival_funnel.py`, `make_metric_ridges.py`, `make_architecture_comparison.py`, `make_pcfg_confounds.py`, `make_sparsity_comparison.py`, `make_sres_figures.py`, `make_tsae_report.py` and `make_report_figures.py`, plus `make_pure_metrics.py`. |
+| [`outputs/`](outputs/) | Frozen per-run JSON reports (`metrics_report.json`, `second_pass.json`, `sparsity_sweep_l0_91_40_20.json`, `superparents_44_114_domains_positions.json`, `sample_size_48k_vs_97k.json`, `threshold_sensitivity_l12.json`, `long_context_comparison.json`, `flat_baseline_comparison.json`, `jumprelu_threshold_check.json`, `pcfg-matryoshka/matched_tsae_comparison.json`, `toy-temporal/toy_probe/`), calibration suites, threshold sweeps, and generated figures (`outputs/paper_figuers/`). |
 | [`tests/`](tests/) | Offline unit tests, source-agnostic pipeline checks, rule verification, and closed-form mathematical checks. |
 | [`PRECOMMIT.md`](PRECOMMIT.md) | Pre-committed metric definitions, rule thresholds, and synthetic benchmark specifications. |
 
@@ -45,12 +44,19 @@ pytest -q
 # Run the synthetic pathology calibration suite
 python3 validation/calibrate_on_synthetic_toy.py
 
-# Regenerate survival funnels, pure-metrics tables, and report figures from committed JSONs
-python3 -m reporting.make_pure_metrics
-python3 -m reporting.make_survival_funnel
+# Regenerate the paper figures. The .pt statistics files are gitignored and hosted on the Hub
+# (see section 2); pass --stats-root if they live outside outputs/.
+python3 -m reporting.make_survival_funnel \
+    --toy outputs/toy-temporal/pipeline/matryoshka_toy \
+    --tsae-toy outputs/toy-temporal/pipeline/tsaeip_s0 outputs/toy-temporal/pipeline/tsaeip_s1 outputs/toy-temporal/pipeline/tsaeip_s2 \
+    --tsae-stats outputs/gemma-2-2b-tsae/layer_12/exp0_stats.pt
+python3 -m reporting.make_metric_ridges
+python3 -m reporting.make_architecture_comparison
+python3 -m reporting.make_pcfg_confounds
+python3 -m reporting.make_sparsity_comparison
+python3 -m reporting.make_sres_figures
 python3 -m reporting.make_tsae_report
 python3 -m reporting.make_report_figures
-python3 -m reporting.make_report_tables
 ```
 
 ### 2. Full LLM / SAE evaluation & sparsity sweep (`collect_statistics.py` → `run_metrics.py` → `run_token_metrics.py`)

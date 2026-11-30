@@ -1,0 +1,458 @@
+{
+  "fmt_0000_s0": {
+    "matryoshka": {
+      "tokens": 1022000,
+      "candidates": 30,
+      "median_parent_rate": 0.30193542074363994,
+      "median_pmi": 0.7625049428014286,
+      "share_at_chance_pmi_below_0.5": 0.16666666666666666,
+      "median_sres_probe_scored": 0.0184074891731143,
+      "n_probe_scored": 30,
+      "funnel_counts_5_stages": [
+        30,
+        25,
+        25,
+        21,
+        0
+      ],
+      "valid_share": 0.0,
+      "children_with_2plus_parents_among_candidates": 0.25
+    },
+    "tsae": {
+      "tokens": 1022000,
+      "candidates": 236,
+      "median_parent_rate": 0.7213776908023484,
+      "median_pmi": 0.012817432468995192,
+      "share_at_chance_pmi_below_0.5": 0.923728813559322,
+      "median_sres_probe_scored": -0.00015436671674251556,
+      "n_probe_scored": 139,
+      "funnel_counts_5_stages": [
+        236,
+        18,
+        18,
+        18,
+        1
+      ],
+      "valid_share": 0.00423728813559322,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_0000_s1": {
+    "matryoshka": {
+      "tokens": 1022000,
+      "candidates": 75,
+      "median_parent_rate": 0.20729745596868884,
+      "median_pmi": 0.9081026759837476,
+      "share_at_chance_pmi_below_0.5": 0.3466666666666667,
+      "median_sres_probe_scored": 0.031486865133047104,
+      "n_probe_scored": 75,
+      "funnel_counts_5_stages": [
+        75,
+        49,
+        49,
+        46,
+        3
+      ],
+      "valid_share": 0.04,
+      "children_with_2plus_parents_among_candidates": 0.3125
+    },
+    "tsae": {
+      "tokens": 1022000,
+      "candidates": 306,
+      "median_parent_rate": 0.4935440313111546,
+      "median_pmi": 0.06363898208255889,
+      "share_at_chance_pmi_below_0.5": 0.738562091503268,
+      "median_sres_probe_scored": -0.007682087831199169,
+      "n_probe_scored": 265,
+      "funnel_counts_5_stages": [
+        306,
+        80,
+        80,
+        79,
+        59
+      ],
+      "valid_share": 0.19281045751633988,
+      "children_with_2plus_parents_among_candidates": 0.754601240158081
+    }
+  },
+  "fmt_0000_s2": {
+    "matryoshka": {
+      "tokens": 1022000,
+      "candidates": 184,
+      "median_parent_rate": 0.5575039138943249,
+      "median_pmi": 0.036889515563855474,
+      "share_at_chance_pmi_below_0.5": 0.5543478260869565,
+      "median_sres_probe_scored": 0.009434730745851994,
+      "n_probe_scored": 116,
+      "funnel_counts_5_stages": [
+        184,
+        82,
+        82,
+        82,
+        8
+      ],
+      "valid_share": 0.043478260869565216,
+      "children_with_2plus_parents_among_candidates": 0.44545453786849976
+    },
+    "tsae": {
+      "tokens": 1022000,
+      "candidates": 372,
+      "median_parent_rate": 0.6268786692759295,
+      "median_pmi": 0.00505581038722668,
+      "share_at_chance_pmi_below_0.5": 0.9489247311827957,
+      "median_sres_probe_scored": -0.0006308715674094856,
+      "n_probe_scored": 206,
+      "funnel_counts_5_stages": [
+        372,
+        19,
+        19,
+        16,
+        5
+      ],
+      "valid_share": 0.013440860215053764,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_1667_s0": {
+    "matryoshka": {
+      "tokens": 582000,
+      "candidates": 94,
+      "median_parent_rate": 0.3887319587628866,
+      "median_pmi": 0.36872681504112265,
+      "share_at_chance_pmi_below_0.5": 0.6914893617021277,
+      "median_sres_probe_scored": 0.008105140179395676,
+      "n_probe_scored": 94,
+      "funnel_counts_5_stages": [
+        94,
+        29,
+        29,
+        29,
+        4
+      ],
+      "valid_share": 0.0425531914893617,
+      "children_with_2plus_parents_among_candidates": 0.07894736528396606
+    },
+    "tsae": {
+      "tokens": 582000,
+      "candidates": 185,
+      "median_parent_rate": 0.5896323024054982,
+      "median_pmi": 0.2392125525378031,
+      "share_at_chance_pmi_below_0.5": 0.9513513513513514,
+      "median_sres_probe_scored": -0.00218234583735466,
+      "n_probe_scored": 145,
+      "funnel_counts_5_stages": [
+        185,
+        9,
+        9,
+        5,
+        0
+      ],
+      "valid_share": 0.0,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_1667_s1": {
+    "matryoshka": {
+      "tokens": 582000,
+      "candidates": 32,
+      "median_parent_rate": 0.2522474226804124,
+      "median_pmi": 1.1648329382026108,
+      "share_at_chance_pmi_below_0.5": 0.03125,
+      "median_sres_probe_scored": 0.02361396700143814,
+      "n_probe_scored": 32,
+      "funnel_counts_5_stages": [
+        32,
+        31,
+        31,
+        31,
+        2
+      ],
+      "valid_share": 0.0625,
+      "children_with_2plus_parents_among_candidates": 0.25
+    },
+    "tsae": {
+      "tokens": 582000,
+      "candidates": 222,
+      "median_parent_rate": 0.6708831615120275,
+      "median_pmi": 0.23428887920421532,
+      "share_at_chance_pmi_below_0.5": 0.8963963963963963,
+      "median_sres_probe_scored": -0.0008785189129412174,
+      "n_probe_scored": 155,
+      "funnel_counts_5_stages": [
+        222,
+        23,
+        23,
+        23,
+        2
+      ],
+      "valid_share": 0.009009009009009009,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_1667_s2": {
+    "matryoshka": {
+      "tokens": 582000,
+      "candidates": 126,
+      "median_parent_rate": 0.38287800687285223,
+      "median_pmi": 0.44462405188913234,
+      "share_at_chance_pmi_below_0.5": 0.626984126984127,
+      "median_sres_probe_scored": 0.008677770383656025,
+      "n_probe_scored": 126,
+      "funnel_counts_5_stages": [
+        126,
+        47,
+        47,
+        38,
+        1
+      ],
+      "valid_share": 0.007936507936507936,
+      "children_with_2plus_parents_among_candidates": 0.04545454680919647
+    },
+    "tsae": {
+      "tokens": 582000,
+      "candidates": 131,
+      "median_parent_rate": 0.9926185567010309,
+      "median_pmi": 0.002203630951847384,
+      "share_at_chance_pmi_below_0.5": 0.8778625954198473,
+      "median_sres_probe_scored": 0.0017496105283498764,
+      "n_probe_scored": 115,
+      "funnel_counts_5_stages": [
+        131,
+        16,
+        16,
+        13,
+        1
+      ],
+      "valid_share": 0.007633587786259542,
+      "children_with_2plus_parents_among_candidates": 0.1214953288435936
+    }
+  },
+  "fmt_2308_s0": {
+    "matryoshka": {
+      "tokens": 646000,
+      "candidates": 53,
+      "median_parent_rate": 0.1226671826625387,
+      "median_pmi": 1.7989996670647226,
+      "share_at_chance_pmi_below_0.5": 0.0,
+      "median_sres_probe_scored": 0.05009937658905983,
+      "n_probe_scored": 52,
+      "funnel_counts_5_stages": [
+        53,
+        53,
+        48,
+        44,
+        4
+      ],
+      "valid_share": 0.07547169811320754,
+      "children_with_2plus_parents_among_candidates": 0.6666666865348816
+    },
+    "tsae": {
+      "tokens": 646000,
+      "candidates": 333,
+      "median_parent_rate": 0.759061919504644,
+      "median_pmi": 0.042618670526809434,
+      "share_at_chance_pmi_below_0.5": 0.9369369369369369,
+      "median_sres_probe_scored": 0.0008343160152435303,
+      "n_probe_scored": 233,
+      "funnel_counts_5_stages": [
+        333,
+        21,
+        17,
+        17,
+        2
+      ],
+      "valid_share": 0.006006006006006006,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_2308_s1": {
+    "matryoshka": {
+      "tokens": 646000,
+      "candidates": 27,
+      "median_parent_rate": 0.1329969040247678,
+      "median_pmi": 1.5792889501109029,
+      "share_at_chance_pmi_below_0.5": 0.0,
+      "median_sres_probe_scored": 0.034691616892814636,
+      "n_probe_scored": 27,
+      "funnel_counts_5_stages": [
+        27,
+        27,
+        27,
+        27,
+        4
+      ],
+      "valid_share": 0.14814814814814814,
+      "children_with_2plus_parents_among_candidates": 1.0
+    },
+    "tsae": {
+      "tokens": 646000,
+      "candidates": 255,
+      "median_parent_rate": 0.6410402476780186,
+      "median_pmi": -0.000254591177560505,
+      "share_at_chance_pmi_below_0.5": 0.9568627450980393,
+      "median_sres_probe_scored": 0.01016239169985056,
+      "n_probe_scored": 117,
+      "funnel_counts_5_stages": [
+        255,
+        11,
+        11,
+        11,
+        0
+      ],
+      "valid_share": 0.0,
+      "children_with_2plus_parents_among_candidates": 1.0
+    }
+  },
+  "fmt_2308_s2": {
+    "matryoshka": {
+      "tokens": 646000,
+      "candidates": 64,
+      "median_parent_rate": 0.3738575851393189,
+      "median_pmi": 0.33972717588359247,
+      "share_at_chance_pmi_below_0.5": 0.546875,
+      "median_sres_probe_scored": 0.0032580215483903885,
+      "n_probe_scored": 64,
+      "funnel_counts_5_stages": [
+        64,
+        29,
+        27,
+        27,
+        1
+      ],
+      "valid_share": 0.015625,
+      "children_with_2plus_parents_among_candidates": 0.1860465109348297
+    },
+    "tsae": {
+      "tokens": 646000,
+      "candidates": 129,
+      "median_parent_rate": 0.9853498452012384,
+      "median_pmi": 0.001379234787006943,
+      "share_at_chance_pmi_below_0.5": 0.875968992248062,
+      "median_sres_probe_scored": -0.0011794420424848795,
+      "n_probe_scored": 89,
+      "funnel_counts_5_stages": [
+        129,
+        16,
+        16,
+        16,
+        3
+      ],
+      "valid_share": 0.023255813953488372,
+      "children_with_2plus_parents_among_candidates": 0.0892857164144516
+    }
+  },
+  "fmt_2400_s0": {
+    "matryoshka": {
+      "tokens": 656000,
+      "candidates": 493,
+      "median_parent_rate": 0.5915213414634146,
+      "median_pmi": 0.22582431503390096,
+      "share_at_chance_pmi_below_0.5": 0.5111561866125761,
+      "median_sres_probe_scored": 0.014429619535803795,
+      "n_probe_scored": 400,
+      "funnel_counts_5_stages": [
+        493,
+        241,
+        96,
+        92,
+        4
+      ],
+      "valid_share": 0.008113590263691683,
+      "children_with_2plus_parents_among_candidates": 0.598802387714386
+    },
+    "tsae": {
+      "tokens": 656000,
+      "candidates": 217,
+      "median_parent_rate": 0.5510579268292682,
+      "median_pmi": 0.01988171540640286,
+      "share_at_chance_pmi_below_0.5": 0.8940092165898618,
+      "median_sres_probe_scored": -0.011656422168016434,
+      "n_probe_scored": 135,
+      "funnel_counts_5_stages": [
+        217,
+        23,
+        23,
+        23,
+        2
+      ],
+      "valid_share": 0.009216589861751152,
+      "children_with_2plus_parents_among_candidates": 0.08510638028383255
+    }
+  },
+  "fmt_2400_s1": {
+    "matryoshka": {
+      "tokens": 656000,
+      "candidates": 71,
+      "median_parent_rate": 0.1611234756097561,
+      "median_pmi": 1.8255842786844925,
+      "share_at_chance_pmi_below_0.5": 0.19718309859154928,
+      "median_sres_probe_scored": 0.032207608222961426,
+      "n_probe_scored": 69,
+      "funnel_counts_5_stages": [
+        71,
+        57,
+        30,
+        29,
+        6
+      ],
+      "valid_share": 0.08450704225352113,
+      "children_with_2plus_parents_among_candidates": 0.4583333432674408
+    },
+    "tsae": {
+      "tokens": 656000,
+      "candidates": 236,
+      "median_parent_rate": 0.520842987804878,
+      "median_pmi": 0.03978146863717844,
+      "share_at_chance_pmi_below_0.5": 0.8516949152542372,
+      "median_sres_probe_scored": -0.0022213049232959747,
+      "n_probe_scored": 213,
+      "funnel_counts_5_stages": [
+        236,
+        35,
+        31,
+        31,
+        7
+      ],
+      "valid_share": 0.029661016949152543,
+      "children_with_2plus_parents_among_candidates": 0.8584070801734924
+    }
+  },
+  "fmt_2400_s2": {
+    "matryoshka": {
+      "tokens": 656000,
+      "candidates": 647,
+      "median_parent_rate": 0.18597713414634146,
+      "median_pmi": 1.3117157662639756,
+      "share_at_chance_pmi_below_0.5": 0.22720247295208656,
+      "median_sres_probe_scored": 0.0066092293709516525,
+      "n_probe_scored": 612,
+      "funnel_counts_5_stages": [
+        647,
+        500,
+        414,
+        399,
+        15
+      ],
+      "valid_share": 0.023183925811437404,
+      "children_with_2plus_parents_among_candidates": 0.40689656138420105
+    },
+    "tsae": {
+      "tokens": 656000,
+      "candidates": 170,
+      "median_parent_rate": 0.4013307926829268,
+      "median_pmi": 0.30371743745301777,
+      "share_at_chance_pmi_below_0.5": 0.5529411764705883,
+      "median_sres_probe_scored": -0.005788139533251524,
+      "n_probe_scored": 170,
+      "funnel_counts_5_stages": [
+        170,
+        76,
+        46,
+        37,
+        1
+      ],
+      "valid_share": 0.0058823529411764705,
+      "children_with_2plus_parents_among_candidates": 0.7457627058029175
+    }
+  }
+}

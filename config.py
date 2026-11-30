@@ -4,9 +4,7 @@ Central configuration for the hierarchy-metric suite.
 Everything tunable lives here: the model/SAE pair, the corpus slice, the block
 structure, and every metric threshold. The thresholds are global and identical
 for every SAE source and layer — holding them fixed is what makes cross-source
-comparisons meaningful — and reporting/make_report_tables.py generates the
-paper's threshold macros from this file, so a value changed here re-numbers
-the paper on the next build.
+comparisons meaningful.
 
 The metric implementations are pure functions in metrics/; the pipeline stages
 sit at the repo root; per-run outputs land under outputs/<source>/.

@@ -92,10 +92,11 @@
       9,
       9,
       9,
-      null
+      9
      ],
      "unmeasurable": {
-      "3 survival \u2265 0.5": 0
+      "3 survival \u2265 0.5": 0,
+      "5 probe rank": 0
      },
      "supporting": {
       "n_edges": 9,
@@ -112,10 +113,11 @@
       9,
       9,
       9,
-      null
+      9
      ],
      "unmeasurable": {
-      "3 survival \u2265 0.5": 0
+      "3 survival \u2265 0.5": 0,
+      "5 probe rank": 0
      },
      "supporting": {
       "n_edges": 9,
@@ -132,10 +134,11 @@
       10,
       10,
       10,
-      null
+      10
      ],
      "unmeasurable": {
-      "3 survival \u2265 0.5": 0
+      "3 survival \u2265 0.5": 0,
+      "5 probe rank": 0
      },
      "supporting": {
       "n_edges": 10,
@@ -710,7 +713,7 @@
        9,
        9,
        9,
-       null
+       9
       ],
       "n_keep_edges": 9,
       "n_containment_rule": 9
@@ -720,7 +723,7 @@
        9,
        9,
        9,
-       null
+       9
       ],
       "n_keep_edges": 9,
       "n_containment_rule": 9
@@ -730,7 +733,7 @@
        10,
        10,
        10,
-       null
+       10
       ],
       "n_keep_edges": 10,
       "n_containment_rule": 10

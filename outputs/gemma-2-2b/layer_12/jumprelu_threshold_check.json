@@ -1,0 +1,14 @@
+{
+  "dataset": "chanind/pile-uncopyrighted-gemma-1024-abbrv-1B (the checkpoint's training data)",
+  "sequences": 24,
+  "tokens_without_bos": 24552,
+  "hook": "blocks.12.hook_resid_post",
+  "normalize_activations": "none",
+  "apply_b_dec_to_input": true,
+  "exported_threshold": 2.8360910415649414,
+  "L0_exported_threshold_no_bos": 90.80152130126953,
+  "L0_exported_threshold_all_positions": 94.46968841552734,
+  "threshold_for_k40_on_training_data": 5.337308406829834,
+  "threshold_for_k20_on_training_data": 9.003949165344238,
+  "L0_at_k40_threshold_no_bos": 39.99995803833008
+}

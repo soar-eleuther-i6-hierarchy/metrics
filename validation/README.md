@@ -6,10 +6,6 @@ generator. [`tests/`](../tests/) now holds real unit tests.)
 
 Tiers 1–2 live here. They have a ground-truth tree and run offline.
 
-**Tier 3 is the odd one that does live here** — [`qualitative_check.py`](qualitative_check.py)
-needs the real `exp0_stats.pt`, needs the network for labels, is judged by human reading rather
-than against a known answer, and writes a published artifact into `RUN_DIR`.
-
 **The PCFG SAE is a control, not a tier.** It used to be Tier 3, and it never met the bar the column
 headings promise: a rung licenses the one above it by scoring the battery against a known answer, and
 this run has none. Its grammar *is* known, and the PCFG repo ships
@@ -21,29 +17,16 @@ script here: the statistics come from `adapters/from_pcfg.py` in the umbrella re
 `calibrate_on_pcfg.py` beside the other two is what closing the gap would look like, and would make
 it a rung.
 
-The numbering has moved twice, which is worth stating because a reader of an older page has it
-differently: it was once 3 for the qualitative pass and 4 for PCFG, then 3 for PCFG and 4 for
-qualitative, and it is now three tiers with the qualitative pass at 3 and PCFG off the ladder.
-
-
 | File | Tier | Runs on | Scored against | What it does |
 | ---- | ---- | ------- | -------------- | ------------ |
 | [`synthetic_toy_world.py`](synthetic_toy_world.py) | 1 | — | — | builds the synthetic world: a known 5-parent tree plus **six** injected structures (superparent, feature-split parent, frequency-coincidence edge, an absorbed child, a shared-topic pair, and a within-block containment + duplicate pair), reduced to the statistics the metrics read **and** to the per-token view the probes need |
 | [`calibrate_on_synthetic_toy.py`](calibrate_on_synthetic_toy.py) | 1 | hand-built statistics + per-token residuals | **known tree** | runs every metric on that world and scores it on the job it claims — **17/17 pass**, covering **21/21 metric functions**. One seed: `calibrate(seed=0)`, called once. `build_world` takes a seed so the run can be varied, but nothing loops over one, and this page claimed a 0–7 sweep that has never existed |
 | [`calibrate_on_trained_toy.py`](calibrate_on_trained_toy.py) | 2 | a Matryoshka SAE *actually trained* on that tree | **known tree** | matches learned latents back to true features, scores edge recovery — **precision 1.00, recall 1.00** (9/9 edges, 0 false positives, all 20 features learned) — and runs the probe functions on the **learned** latents: `S_res` accepts **9/9** testable true edges against a chance rate of 0.25 |
-| [`qualitative_check.py`](qualitative_check.py) | 3 | the released `gemma-2-2b` SAE | **nothing — no ground truth** | contrasts survivor vs rejected edges and reads both endpoint labels against Neuronpedia. Also pipeline stage 02b |
-| `adapters/from_pcfg.py` *(umbrella repo, not this one)* | control | a PCFG-trained Matryoshka SAE (zipf 1.5, 1792 latents, 8 blocks) | **nothing yet** — the grammar is known but no latent→symbol mapping exists | same battery as Tier 3, on a source that has a base model; layer 01: 327 candidates, 100% recon, 0/327 S_res; layer 03: 781 candidates, 95% recon, 4/772 S_res |
-
-**Why Tier 3 is not named `calibrate_*`.** The first two score metrics against an answer we know.
-Tier 3 has no such answer: it is judged by reading labels that are themselves model-generated
-(Neuronpedia's autointerp). Calling it a calibration would claim a ground truth that does not exist,
-so the verb differs on purpose. The PCFG control is not a `calibrate_*` either, for a different
-reason — it *has* an answer available and does not use it yet.
+| `adapters/from_pcfg.py` *(umbrella repo, not this one)* | control | a PCFG-trained Matryoshka SAE (zipf 1.5, 1792 latents, 8 blocks) | **nothing yet** — the grammar is known but no latent→symbol mapping exists | same battery, on a source that has a base model; layer 01: 327 candidates, 100% recon, 0/327 S_res; layer 03: 781 candidates, 95% recon, 4/772 S_res |
 
 ```bash
 python3 validation/calibrate_on_synthetic_toy.py               # Tier 1
 PYTHONPATH=src python3 validation/calibrate_on_trained_toy.py  # Tier 2, needs outputs/toy_trained/
-python3 -m validation.qualitative_check                        # Tier 3, needs exp0_stats.pt + labels
 ```
 
 ## The notebooks
@@ -131,57 +114,24 @@ The current checkpoint learned all 20 and missed nothing, so the rule has nothin
 work on the checkpoint graded until 19 August, which learned 17 and missed exactly the three edges
 whose child was among the missing.
 
-## The lateral control
+## Robustness checks behind the paper
 
-The three tiers are a ladder along one axis: ground truth traded against realism, all answering
-*are the metrics trustworthy?* A control answers a different question — one that has to be closed
-before the gemma result means what we say it means.
+Each check reruns the repo's own pipeline with one thing changed. Intermediate runs go under
+`outputs/extra_runs/` (git ignores it; see [`extra_runs_paths.py`](extra_runs_paths.py)), and only
+the summaries are kept.
 
-| File | Question | Result |
-| ---- | -------- | ------ |
-| [`block_tree_alignment.py`](block_tree_alignment.py) | does the **Matryoshka nesting itself** put a parent in an earlier block than its children? | **6/6 testable edges respected**; mean block 1.7 for parents, 4.5 for children — **on the 9 August checkpoint; not re-run since, see below** |
+| Script | What changes | Summary it writes |
+| ------ | ------------ | ----------------- |
+| [`sparsity_sweep_gemma_l12.py`](sparsity_sweep_gemma_l12.py) | Matryoshka L0 = 90.6, 40 and 20 on gemma layer 12, all block pairs | `outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json` |
+| [`check_jumprelu_threshold.py`](check_jumprelu_threshold.py) | the exported JumpReLU threshold, read on the checkpoint's own training data | `outputs/gemma-2-2b/layer_12/jumprelu_threshold_check.json` |
+| [`flat_sae_baseline.py`](flat_sae_baseline.py), then [`compare_flat_baseline.py`](compare_flat_baseline.py) | a flat SAE (Gemma Scope) with blocks made by firing frequency | `outputs/gemma-2-2b/layer_12/flat_baseline_comparison.{json,md}` |
+| [`long_context_rerun.py`](long_context_rerun.py), then [`compare_long_context.py`](compare_long_context.py) | documents cut at 1,024 tokens instead of 128 | `outputs/gemma-2-2b/layer_12/long_context_comparison.{json,md}` |
+| [`pcfg_matched_tsae.py`](pcfg_matched_tsae.py) | T-SAE against Matryoshka with the same blocks on the 12 PCFG runs | `outputs/pcfg-matryoshka/matched_tsae_comparison.{json,md}` |
+| [`check_superparents_domains_positions.py`](check_superparents_domains_positions.py) | latents #44 and #114 across 11 domains and three position ranges | `outputs/gemma-2-2b/layer_12/superparents_44_114_domains_positions.json` |
+| [`probe_trained_toys.py`](probe_trained_toys.py) | S_res on every candidate edge of the trained toys, raw and unit-norm | `outputs/toy-temporal/toy_probe/*.json` |
 
-```bash
-python3 -m validation.block_tree_alignment                       # needs outputs/toy_trained/
-```
-
-It writes `outputs/block_tree_alignment.json`.
-
-**The result above is stale, and the script no longer runs.** `block_tree_alignment.json` is dated
-9 August against a `trained_toy_calibration.json` of 19 August: it describes the checkpoint that
-learned 17 of 20 features, where the three untestable edges were exactly the three whose child was
-never learned. Re-running it on the current checkpoint raises `KeyError: 'latent_sizes'` — the
-`cfg.json` the notebook now writes carries `notebook_config` (`n_prefixes`, `n_latents`) instead.
-
-That is not only a key rename. The 9 August file assumed ten equal blocks,
-`[2, 4, … , 20]`, and upstream's `sample_prefixes` **draws prefix lengths at random every step**
-(Pareto-biased toward short ones); it has no fixed block boundaries at all. What makes latent order
-meaningful is `permute_latents` pushing high-contribution latents toward the front, not a partition.
-So the control needs its discretisation stated and defended before it is re-run, rather than an
-even split restored to make the script pass.
-
-The page also states what the 6/6 costs. Three true features were recovered by more than one latent,
-and the check takes the **earliest** block for each — the reading most favourable to the
-architecture. A later choice could turn a respected edge into a violation. The narrowest respected
-edge clears by a single block.
-
-**The objection it closes.** The tiers establish that the metrics are sound; gemma then says the
-hierarchy fails. A reader is entitled to reply: *maybe Matryoshka simply cannot produce a coherent
-hierarchy, so you have measured a broken architecture rather than discovered anything.* This is the
-control for that. On a clean toy with a known tree the nesting produces the **right** ordering, so
-the architecture is not structurally incapable — and the production failure is about what the data
-distribution does to it, which is exactly what Exp 2 sweeps.
-
-**Why it is answerable here and nowhere else.** Tier 2 indexes by ground truth rather than by block
-on purpose: mixing the two would confound "is the metric right?" with "did Matryoshka order the
-features right?", and that separation is what let it report the SAE's recall as the SAE's ceiling rather
-than the metrics'. So the second question stayed open. The toy can answer it because it has ten
-Matryoshka blocks *and* a known tree. On gemma it cannot be asked at all — the correct ordering is
-unknown, so a violation is indistinguishable from a concept we misread.
-
-On that 9 August checkpoint the 3 untestable edges were the same 3 children the SAE never learned,
-the same ceiling its recall reported. Feature splitting did show up: 3 true features recovered by two
-latents each.
+The flat baseline summary was computed from runs whose statistics files are no longer kept;
+rerunning the four `flat_sae_baseline.py` commands rebuilds them.
 
 ## The threshold sweep — what `threshold_sweep.py` does and what it found
 
