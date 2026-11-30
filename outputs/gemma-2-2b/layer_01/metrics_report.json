@@ -55,7 +55,7 @@
       "n_dropped_min_joint": 28,
       "n_pairs_below_min_joint": 23961,
       "independence_null": {
-        "mean_edge_pmi": 0.27696056153104753,
+        "mean_edge_pmi": 0.2769605615310475,
         "n_chance_level": 2206,
         "frac_chance_level": 0.7531580744281324
       },
@@ -80,7 +80,7 @@
       },
       "freq_control": {
         "n_testable": 2901,
-        "mean_survival": 1.006722574903148,
+        "mean_survival": 1.0067225749031476,
         "n_freq_driven": 21,
         "frac_freq_driven": 0.007238883143743537
       },
@@ -88,7 +88,7 @@
       "sibling_redundancy": {
         "method": "global_jaccard_confounded",
         "n_parents_scored": 47,
-        "mean_redundancy": 0.04591307482129572,
+        "mean_redundancy": 0.04591307482129571,
         "n_over_global_threshold": 0
       },
       "n_superparents": 9,
@@ -439,8 +439,8 @@
         "frac_chance_level": 0.10048361096184846
       },
       "joint_child": {
-        "r_supp_mean": 0.9996286915692297,
-        "r_mass_mean": 0.999857456470236,
+        "r_supp_mean": 0.9996286915692296,
+        "r_mass_mean": 0.9998574564702359,
         "n_share_energy_ge_09": 1
       },
       "degree": {
@@ -516,7 +516,7 @@
           "recon_child_gain": 0.008970069585983969,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.09155421840722976,
+          "parent_redundancy": 0.09155421840722974,
           "parent_label": "references to self-organization and emergent states in physical systems",
           "child_label": "judgments and related legal final decisions",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/219",
@@ -532,7 +532,7 @@
           "recon_child_gain": 0.008970069585983969,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.34427584896635505,
+          "parent_redundancy": 0.3442758489663551,
           "parent_label": "references to groups of people",
           "child_label": "judgments and related legal final decisions",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/236",
@@ -548,7 +548,7 @@
           "recon_child_gain": -0.001961792178582897,
           "recon_pass": false,
           "freq_survival": 0.0,
-          "parent_redundancy": 0.09155421840722976,
+          "parent_redundancy": 0.09155421840722974,
           "parent_label": "references to self-organization and emergent states in physical systems",
           "child_label": "structures related to tensor products in mathematical decomposition",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/219",
@@ -628,7 +628,7 @@
           "recon_child_gain": 0.9318241884585919,
           "recon_pass": true,
           "freq_survival": 0.5666666666666667,
-          "parent_redundancy": 0.29938654802156656,
+          "parent_redundancy": 0.2993865480215666,
           "parent_label": "sentences discussing the possession or occurrence of the word \"have\" in various contexts",
           "child_label": "references to specific historical figures or royal titles",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/298",
@@ -676,7 +676,7 @@
           "recon_child_gain": 0.12049752731326684,
           "recon_pass": true,
           "freq_survival": 0.0,
-          "parent_redundancy": 0.09155421840722976,
+          "parent_redundancy": 0.09155421840722974,
           "parent_label": "references to self-organization and emergent states in physical systems",
           "child_label": "references to the existence or presence of a certain element or condition",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/219",
@@ -727,8 +727,8 @@
         "frac_chance_level": 0.0
       },
       "joint_child": {
-        "r_supp_mean": 0.9999203810538471,
-        "r_mass_mean": 0.9999173693469814,
+        "r_supp_mean": 0.9999203810538472,
+        "r_mass_mean": 0.9999173693469815,
         "n_share_energy_ge_09": 90
       },
       "degree": {
@@ -755,7 +755,7 @@
       "sibling_redundancy": {
         "method": "global_jaccard_confounded",
         "n_parents_scored": 285,
-        "mean_redundancy": 0.4669002422605726,
+        "mean_redundancy": 0.4669002422605727,
         "n_over_global_threshold": 182
       },
       "n_superparents": 0,
@@ -772,7 +772,7 @@
           "recon_child_gain": -0.004110604988546565,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.5781191698037939,
+          "parent_redundancy": 0.578119169803794,
           "parent_label": "references to specific observations or measurements",
           "child_label": "references to a specific formatting or coding syntax related to mathematical documents",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1666",
@@ -788,7 +788,7 @@
           "recon_child_gain": -0.000848117054886317,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.6439492620860187,
+          "parent_redundancy": 0.6439492620860185,
           "parent_label": "references to the concept of mathematical minimality or completeness",
           "child_label": "references to diagrammatic or visual representations related to real-time transport or processes",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1130",
@@ -820,7 +820,7 @@
           "recon_child_gain": 0.10036212542126505,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.5141777326583965,
+          "parent_redundancy": 0.5141777326583964,
           "parent_label": "references to cloud seeding, weather modification, and related climate engineering techniques",
           "child_label": "references to software licensing and license information",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1294",
@@ -836,7 +836,7 @@
           "recon_child_gain": 0.0010624435114151526,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.6671816406917479,
+          "parent_redundancy": 0.667181640691748,
           "parent_label": "references to the European Commission's fines and enforcement criteria",
           "child_label": "representations of byte size information",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/582",
@@ -884,7 +884,7 @@
           "recon_child_gain": 0.0010624435114151526,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.6343807297301145,
+          "parent_redundancy": 0.6343807297301144,
           "parent_label": "the maximum values of relevant geometric or numerical parameters",
           "child_label": "representations of byte size information",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/936",
@@ -900,7 +900,7 @@
           "recon_child_gain": -0.0005758813689471108,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.47438929532115465,
+          "parent_redundancy": 0.4743892953211546,
           "parent_label": "references to properties of electronic systems, specifically related to electron-electron interactions and density operators",
           "child_label": "references to the mathematical concept of the Bir invariant group",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1503",
@@ -916,7 +916,7 @@
           "recon_child_gain": 0.0010624435114151526,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.6671816406917479,
+          "parent_redundancy": 0.667181640691748,
           "parent_label": "references to a specific mathematical technique called \"minimal regularization\"",
           "child_label": "representations of byte size information",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1836",
@@ -948,7 +948,7 @@
           "recon_child_gain": 0.0010624435114151526,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.28041002661209175,
+          "parent_redundancy": 0.2804100266120917,
           "parent_label": "references to the production or synthesis of proteins",
           "child_label": "representations of byte size information",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/835",
@@ -996,7 +996,7 @@
           "recon_child_gain": -0.000848117054886317,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.47438929532115465,
+          "parent_redundancy": 0.4743892953211546,
           "parent_label": "references to properties of electronic systems, specifically related to electron-electron interactions and density operators",
           "child_label": "references to diagrammatic or visual representations related to real-time transport or processes",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/1-res-matryoshka-dc/1503",
@@ -1031,7 +1031,7 @@
     "0->1": {
       "kept_union": {
         "r_supp_kept_mean": 0.36513350832636543,
-        "r_mass_kept_mean": 0.49199604199263897,
+        "r_mass_kept_mean": 0.4919960419926391,
         "per_parent": [
           {
             "parent_global": 1,
@@ -1399,7 +1399,7 @@
           "strict": true,
           "parent_global": 126,
           "n_kids_scored": 383,
-          "conditioned_redundancy": 0.00983310188078846
+          "conditioned_redundancy": 0.009833101880788458
         },
         {
           "parent_local": 124,
@@ -1449,7 +1449,7 @@
           "strict": true,
           "parent_global": 4,
           "n_kids_scored": 135,
-          "conditioned_redundancy": 0.015767182338481685
+          "conditioned_redundancy": 0.015767182338481688
         },
         {
           "parent_local": 118,
@@ -1474,7 +1474,7 @@
     "1->2": {
       "kept_union": {
         "r_supp_kept_mean": 0.2270777120214788,
-        "r_mass_kept_mean": 0.23881600011008708,
+        "r_mass_kept_mean": 0.2388160001100871,
         "per_parent": [
           {
             "parent_global": 128,
@@ -1990,7 +1990,7 @@
     },
     "2->3": {
       "kept_union": {
-        "r_supp_kept_mean": 0.3268345208635342,
+        "r_supp_kept_mean": 0.32683452086353415,
         "r_mass_kept_mean": 0.14649577323005455,
         "per_parent": [
           {

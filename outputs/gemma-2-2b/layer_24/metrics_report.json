@@ -55,13 +55,13 @@
       "n_dropped_min_joint": 8,
       "n_pairs_below_min_joint": 17859,
       "independence_null": {
-        "mean_edge_pmi": 0.2972739382793815,
+        "mean_edge_pmi": 0.2972739382793816,
         "n_chance_level": 1810,
         "frac_chance_level": 0.796304443466784
       },
       "joint_child": {
         "r_supp_mean": 0.999955909780954,
-        "r_mass_mean": 0.999902602621402,
+        "r_mass_mean": 0.9999026026214018,
         "n_share_energy_ge_09": 0
       },
       "degree": {
@@ -422,7 +422,7 @@
         "outdeg_gini": 0.8082498034591195,
         "max_outdeg": 35
       },
-      "joint_child_cov_mean": 0.23863758376488042,
+      "joint_child_cov_mean": 0.23863758376488037,
       "reconstruction": {
         "n_pass": 221,
         "frac_pass": 0.5212264150943396
@@ -582,7 +582,7 @@
           "recon_child_gain": 0.04127753323659193,
           "recon_pass": true,
           "freq_survival": 0.9876301285976731,
-          "parent_redundancy": 0.10456887894830358,
+          "parent_redundancy": 0.1045688789483036,
           "parent_label": "technical language related to neuroscience, particularly about calcium and brain function",
           "child_label": "scientific and technical terms related to neuroscience and physiology",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/329",
@@ -630,7 +630,7 @@
           "recon_child_gain": 0.008750462549097551,
           "recon_pass": false,
           "freq_survival": 1.0040567951318458,
-          "parent_redundancy": 0.10260733450966193,
+          "parent_redundancy": 0.10260733450966192,
           "parent_label": "words related to Hindu religious rituals and concepts, particularly those involving water, offerings, and purification",
           "child_label": "words or phrases from the Malay language or words commonly used in Malaysia",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/423",
@@ -646,7 +646,7 @@
           "recon_child_gain": 0.08928262231856063,
           "recon_pass": true,
           "freq_survival": 0.982568075652273,
-          "parent_redundancy": 0.10456887894830358,
+          "parent_redundancy": 0.1045688789483036,
           "parent_label": "technical language related to neuroscience, particularly about calcium and brain function",
           "child_label": "mentions of parts of the brain and the word 'and'.",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/329",
@@ -865,7 +865,7 @@
           "recon_child_gain": 0.036233034143929324,
           "recon_pass": true,
           "freq_survival": 0.9855889724310778,
-          "parent_redundancy": 0.18399115213407127,
+          "parent_redundancy": 0.18399115213407133,
           "parent_label": "statistical medical research about infants",
           "child_label": "words related to the experience of childbirth",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/1299",
@@ -945,7 +945,7 @@
           "recon_child_gain": 0.04048857521597958,
           "recon_pass": true,
           "freq_survival": 0.9806094182825484,
-          "parent_redundancy": 0.08887779134414979,
+          "parent_redundancy": 0.08887779134414978,
           "parent_label": "words/phrases related to music or opera performances",
           "child_label": "classical music references including composers, song titles, and musical terms",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/1300",
@@ -961,7 +961,7 @@
           "recon_child_gain": 0.017839976848117056,
           "recon_pass": true,
           "freq_survival": 0.9845333333333333,
-          "parent_redundancy": 0.07206724232527117,
+          "parent_redundancy": 0.07206724232527119,
           "parent_label": "code snippets",
           "child_label": "code snippets, specifically in CMake",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/24-res-matryoshka-dc/889",
@@ -1011,7 +1011,7 @@
   "second_pass": {
     "0->1": {
       "kept_union": {
-        "r_supp_kept_mean": 0.4499940901032318,
+        "r_supp_kept_mean": 0.4499940901032319,
         "r_mass_kept_mean": 0.6325472762682838,
         "per_parent": [
           {
@@ -1395,7 +1395,7 @@
           "strict": true,
           "parent_global": 14,
           "n_kids_scored": 138,
-          "conditioned_redundancy": 0.01484540604459467
+          "conditioned_redundancy": 0.014845406044594672
         }
       ],
       "sres": {
@@ -2135,8 +2135,8 @@
         "n_probed_children": 266,
         "n_untestable_children": 0,
         "n_edges_scored": 417,
-        "n_pass": 167,
-        "frac_pass": 0.40047961630695444
+        "n_pass": 166,
+        "frac_pass": 0.3980815347721823
       }
     },
     "2->3": {

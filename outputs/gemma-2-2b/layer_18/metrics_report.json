@@ -73,7 +73,7 @@
         "outdeg_gini": 0.9186572741364039,
         "max_outdeg": 383
       },
-      "joint_child_cov_mean": 0.5616159895282324,
+      "joint_child_cov_mean": 0.5616159895282323,
       "reconstruction": {
         "n_pass": 844,
         "frac_pass": 0.7475642161204605
@@ -136,7 +136,7 @@
           "recon_child_gain": 0.032078689606171336,
           "recon_pass": true,
           "freq_survival": 1.001129943502825,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "mentions of different kinds of government and municipal departments",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -152,7 +152,7 @@
           "recon_child_gain": 0.12931596360634492,
           "recon_pass": true,
           "freq_survival": 1.0012033694344165,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "hyphens used to connect words",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -168,7 +168,7 @@
           "recon_child_gain": 0.04955927376986984,
           "recon_pass": true,
           "freq_survival": 0.9988357564743298,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "references to political parties and elections, especially regarding the Democratic and Green parties.",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -184,7 +184,7 @@
           "recon_child_gain": 0.013261556782472922,
           "recon_pass": true,
           "freq_survival": 1.000920425100739,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "passages with emotional and personal reflections about poignant life events",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -200,7 +200,7 @@
           "recon_child_gain": 0.02557298326014165,
           "recon_pass": true,
           "freq_survival": 1.0017211703958693,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "sentences using the word \"I\" or \"you\" in a conditional context or personal narrative",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -216,7 +216,7 @@
           "recon_child_gain": 0.008078479741278727,
           "recon_pass": false,
           "freq_survival": 1.0007483725320911,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "discussions of politics and culture, potentially with a tone that is biased or critical",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -232,7 +232,7 @@
           "recon_child_gain": 0.10301537427292372,
           "recon_pass": true,
           "freq_survival": 1.0020120724346078,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "the word \"be\" in various forms",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -248,7 +248,7 @@
           "recon_child_gain": 0.020743654210118975,
           "recon_pass": true,
           "freq_survival": 1.001268776026175,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "mentions of the Peshekee River in Michigan",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -264,7 +264,7 @@
           "recon_child_gain": 0.008720874726799244,
           "recon_pass": false,
           "freq_survival": 0.9980212587076627,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "words related to sex, sexual orientation, and discrimination",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -280,7 +280,7 @@
           "recon_child_gain": 0.028325886760710853,
           "recon_pass": true,
           "freq_survival": 1.0005606266090046,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "references to older people and adults",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -296,7 +296,7 @@
           "recon_child_gain": 0.01401534940615839,
           "recon_pass": true,
           "freq_survival": 1.000005805763817,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "words for mechanical parts or processes",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -312,7 +312,7 @@
           "recon_child_gain": 0.021407588976365157,
           "recon_pass": true,
           "freq_survival": 1.0009305052553743,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "news articles about international affairs, wildlife, or medical research",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -328,7 +328,7 @@
           "recon_child_gain": 0.012335248454625395,
           "recon_pass": true,
           "freq_survival": 0.9987591840623027,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "clauses and question-like structures often including words like \"if,\" \"would,\" \"could,\" \"thought,\" and forms of \"be.\"",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -344,7 +344,7 @@
           "recon_child_gain": 0.012623772937860645,
           "recon_pass": true,
           "freq_survival": 0.9997321638412318,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "statements indicating a possibility or explanation using words like \"this,\" \"is,\" \"likely,\" \"may,\" \"might,\" \"plausible,\" and \"that\"",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -360,7 +360,7 @@
           "recon_child_gain": 0.539769032982971,
           "recon_pass": true,
           "freq_survival": 0.9981034685019357,
-          "parent_redundancy": 0.012124541230871862,
+          "parent_redundancy": 0.012124541230871864,
           "parent_label": "technical or scientific language related to data processing, analysis, or modeling",
           "child_label": "blank lines",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/89",
@@ -399,7 +399,7 @@
       },
       "freq_control": {
         "n_testable": 1745,
-        "mean_survival": 0.9163967856123061,
+        "mean_survival": 0.9163967856123063,
         "n_freq_driven": 193,
         "frac_freq_driven": 0.11060171919770774
       },
@@ -435,7 +435,7 @@
           "recon_child_gain": 0.14401004703302814,
           "recon_pass": true,
           "freq_survival": 1.0025740025740024,
-          "parent_redundancy": 0.04397135042551789,
+          "parent_redundancy": 0.043971350425517884,
           "parent_label": "code-related terms, particularly those associated with licensing and URLs.",
           "child_label": "the boilerplate language of the Apache License",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/222",
@@ -467,7 +467,7 @@
           "recon_child_gain": 3.3008241610345114e-05,
           "recon_pass": false,
           "freq_survival": 0.6065934065934065,
-          "parent_redundancy": 0.2636857294158401,
+          "parent_redundancy": 0.26368572941584006,
           "parent_label": "code-like or markup-like text, identifying variable names, types, or other keywords",
           "child_label": "LaTeX commands",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/275",
@@ -673,7 +673,7 @@
       "n_dropped_min_joint": 529,
       "n_pairs_below_min_joint": 9288069,
       "independence_null": {
-        "mean_edge_pmi": 4.040685440006368,
+        "mean_edge_pmi": 4.040685440006369,
         "n_chance_level": 0,
         "frac_chance_level": 0.0
       },
@@ -691,14 +691,14 @@
         "outdeg_gini": 0.9107700449443781,
         "max_outdeg": 82
       },
-      "joint_child_cov_mean": 0.4298452113502566,
+      "joint_child_cov_mean": 0.4298452113502568,
       "reconstruction": {
         "n_pass": 408,
         "frac_pass": 0.09725864123957091
       },
       "freq_control": {
         "n_testable": 3457,
-        "mean_survival": 0.19942462964140126,
+        "mean_survival": 0.1994246296414012,
         "n_freq_driven": 2847,
         "frac_freq_driven": 0.8235464275383281
       },
@@ -723,7 +723,7 @@
           "recon_child_gain": -0.00019941175391216493,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.35232765125051374,
+          "parent_redundancy": 0.35232765125051385,
           "parent_label": "source code comments, include statements, and preprocessor directives",
           "child_label": "code documentation tags like \"summary\"",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/600",
@@ -819,7 +819,7 @@
           "recon_child_gain": -0.004477095786224975,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.47542169669696527,
+          "parent_redundancy": 0.47542169669696516,
           "parent_label": "abbreviations and labels for values in a scientific context",
           "child_label": "HTML document class declarations",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/1072",
@@ -835,7 +835,7 @@
           "recon_child_gain": -0.00147959247224343,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.4660132243659719,
+          "parent_redundancy": 0.46601322436597203,
           "parent_label": "words and phrases related to space missions and satellites",
           "child_label": "LaTeX commands",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/1526",
@@ -867,7 +867,7 @@
           "recon_child_gain": -0.004477095786224975,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.47542169669696527,
+          "parent_redundancy": 0.47542169669696516,
           "parent_label": "words related to a crime scene with a focus on the bathtub and water around the victim and in the surrounding rooms and dates of the crime.",
           "child_label": "HTML document class declarations",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/1256",
@@ -883,7 +883,7 @@
           "recon_child_gain": -0.0030053596634274644,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.4890562252707928,
+          "parent_redundancy": 0.48905622527079273,
           "parent_label": "instances of the word \"can\"",
           "child_label": "substrings that match the format \"[@B##-#ijerph-#-000783]\" or \"[@B##-#nanomaterials-#-002-000113]\".",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/1603",
@@ -899,7 +899,7 @@
           "recon_child_gain": -0.0030053596634274644,
           "recon_pass": false,
           "freq_survival": null,
-          "parent_redundancy": 0.502630504236643,
+          "parent_redundancy": 0.5026305042366431,
           "parent_label": "words related to skin conditions and medical treatments",
           "child_label": "substrings that match the format \"[@B##-#ijerph-#-000783]\" or \"[@B##-#nanomaterials-#-002-000113]\".",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/18-res-matryoshka-dc/855",
@@ -981,7 +981,7 @@
   "second_pass": {
     "0->1": {
       "kept_union": {
-        "r_supp_kept_mean": 0.45794043059708456,
+        "r_supp_kept_mean": 0.4579404305970846,
         "r_mass_kept_mean": 0.5688276848800031,
         "per_parent": [
           {
@@ -1250,7 +1250,7 @@
           "strict": true,
           "parent_global": 89,
           "n_kids_scored": 383,
-          "conditioned_redundancy": 0.011937635357260012
+          "conditioned_redundancy": 0.01193763535726001
         },
         {
           "parent_local": 9,
@@ -1260,7 +1260,7 @@
           "strict": true,
           "parent_global": 9,
           "n_kids_scored": 193,
-          "conditioned_redundancy": 0.019514810135118063
+          "conditioned_redundancy": 0.01951481013511806
         },
         {
           "parent_local": 119,
@@ -1284,7 +1284,7 @@
     },
     "1->2": {
       "kept_union": {
-        "r_supp_kept_mean": 0.14857291826145813,
+        "r_supp_kept_mean": 0.14857291826145816,
         "r_mass_kept_mean": 0.23156942365795,
         "per_parent": [
           {
@@ -1841,13 +1841,13 @@
         "n_probed_children": 630,
         "n_untestable_children": 0,
         "n_edges_scored": 865,
-        "n_pass": 66,
-        "frac_pass": 0.07630057803468208
+        "n_pass": 67,
+        "frac_pass": 0.07745664739884393
       }
     },
     "2->3": {
       "kept_union": {
-        "r_supp_kept_mean": 0.1907090130359351,
+        "r_supp_kept_mean": 0.19070901303593504,
         "r_mass_kept_mean": 0.29818821562147263,
         "per_parent": [
           {

@@ -55,13 +55,13 @@
       "n_dropped_min_joint": 14,
       "n_pairs_below_min_joint": 19001,
       "independence_null": {
-        "mean_edge_pmi": 0.21728095490640434,
+        "mean_edge_pmi": 0.21728356449331637,
         "n_chance_level": 2087,
         "frac_chance_level": 0.8595551894563427
       },
       "joint_child": {
-        "r_supp_mean": 0.9998505975139593,
-        "r_mass_mean": 0.999942447632191,
+        "r_supp_mean": 0.9998505975700681,
+        "r_mass_mean": 0.999942445157794,
         "n_share_energy_ge_09": 0
       },
       "degree": {
@@ -80,7 +80,7 @@
       },
       "freq_control": {
         "n_testable": 2428,
-        "mean_survival": 1.0313703479301748,
+        "mean_survival": 1.0316228056794965,
         "n_freq_driven": 25,
         "frac_freq_driven": 0.01029654036243822
       },
@@ -88,7 +88,7 @@
       "sibling_redundancy": {
         "method": "global_jaccard_confounded",
         "n_parents_scored": 42,
-        "mean_redundancy": 0.05416288536778063,
+        "mean_redundancy": 0.054162860630232415,
         "n_over_global_threshold": 0
       },
       "n_superparents": 5,
@@ -138,7 +138,7 @@
           "parent_local": 105,
           "outdeg": 280,
           "outdeg_frac": 0.7291666666666666,
-          "fire_frac": 0.5103868563546149,
+          "fire_frac": 0.5104074447715715,
           "strict": true,
           "parent_global": 105,
           "label": "content from research papers about biological or chemical processes and articles providing instructions.",
@@ -148,127 +148,15 @@
       "top_edges": [
         {
           "parent": 15,
-          "child": 211,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.004556709182081105,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.1726757603524989,
-          "recon_child_gain": 0.38569714761548657,
-          "recon_pass": true,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "Wikipedia categories",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/211"
-        },
-        {
-          "parent": 15,
-          "child": 158,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.0015813237344208403,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 0.9050124518267056,
-          "recon_child_gain": 0.14547202955823965,
-          "recon_pass": true,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "code-like structures and spacing",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/158"
-        },
-        {
-          "parent": 15,
-          "child": 348,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.00555543996171532,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.362108831334487,
-          "recon_child_gain": 0.0002140216888958594,
-          "recon_pass": false,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "references to scientific publications",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/348"
-        },
-        {
-          "parent": 42,
-          "child": 235,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.0008013341130097676,
-          "pmi": 0.05063143332062757,
-          "recon_parent_gain": 0.06459416723924749,
-          "recon_child_gain": 0.4836941751251444,
-          "recon_pass": true,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "code and code-like snippets, with a preference for Java-related syntax",
-          "child_label": "math-related symbols like multiplication signs and exponents.",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/42",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/235"
-        },
-        {
-          "parent": 15,
-          "child": 486,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.008676473648072242,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.9396219629869922,
-          "recon_child_gain": -0.002924081277094037,
-          "recon_pass": false,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "mathematical equations or references to them",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/486"
-        },
-        {
-          "parent": 15,
-          "child": 133,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.007740163542165165,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.075215837586244,
-          "recon_child_gain": 0.09660114403347324,
-          "recon_pass": true,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "the word \"name\" and its variants in programming contexts",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/133"
-        },
-        {
-          "parent": 15,
-          "child": 433,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.009841659557645491,
-          "pmi": 0.01055560757052273,
-          "recon_parent_gain": 1.6904380841033964,
-          "recon_child_gain": 0.05395237169514072,
-          "recon_pass": true,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "occurrences of the word \"then\" and nearby words",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/433"
-        },
-        {
-          "parent": 15,
           "child": 177,
           "reverse_cov": 1.0,
           "forward_cov": 0.011194107488400159,
           "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.5180550338469507,
-          "recon_child_gain": 0.0552018569746753,
+          "recon_parent_gain": 1.5180546968055761,
+          "recon_child_gain": 0.05520189382233841,
           "recon_pass": true,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
           "child_label": "sentences containing the word \"must\" or similar words expressing necessity",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
@@ -276,83 +164,51 @@
         },
         {
           "parent": 15,
-          "child": 456,
+          "child": 479,
           "reverse_cov": 1.0,
-          "forward_cov": 0.005264143484322008,
+          "forward_cov": 0.02182642891325607,
           "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.4823743932658822,
-          "recon_child_gain": 0.05045695605885671,
+          "recon_parent_gain": 1.9474729852588764,
+          "recon_child_gain": 0.07414807019326643,
           "recon_pass": true,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "mathematical fractions",
+          "child_label": "leading whitespace followed by numerical values",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/456"
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/479"
         },
         {
           "parent": 15,
-          "child": 345,
+          "child": 133,
           "reverse_cov": 1.0,
-          "forward_cov": 0.003994923118536859,
-          "pmi": 0.01055560757052273,
-          "recon_parent_gain": 1.0718081417352736,
-          "recon_child_gain": 0.009720162732136717,
-          "recon_pass": false,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "mathematical symbols and notation.",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/345"
-        },
-        {
-          "parent": 15,
-          "child": 380,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.0035579784024468903,
-          "pmi": 0.01055560757052273,
-          "recon_parent_gain": 1.4729036152743102,
-          "recon_child_gain": 0.04476571952834269,
+          "forward_cov": 0.007740163542165165,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 1.0752162144325152,
+          "recon_child_gain": 0.09660114733206224,
           "recon_pass": true,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "mathematical expressions, like those found in algebra",
+          "child_label": "the word \"name\" and its variants in programming contexts",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/380"
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/133"
         },
         {
           "parent": 15,
-          "child": 188,
+          "child": 211,
           "reverse_cov": 1.0,
-          "forward_cov": 0.08297788227460935,
+          "forward_cov": 0.004556709182081105,
           "pmi": 0.01055560757052295,
-          "recon_parent_gain": 2.437393722701909,
-          "recon_child_gain": 0.004379661574275082,
-          "recon_pass": false,
-          "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
-          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "statements of statistical significance within scientific research text",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/188"
-        },
-        {
-          "parent": 15,
-          "child": 227,
-          "reverse_cov": 1.0,
-          "forward_cov": 0.00592996400407815,
-          "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.98601190301373,
-          "recon_child_gain": 0.05159462313142327,
+          "recon_parent_gain": 1.1726758322941886,
+          "recon_child_gain": 0.38569681931783445,
           "recon_pass": true,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
-          "child_label": "the word \"analysis\"",
+          "child_label": "Wikipedia categories",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/227"
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/211"
         },
         {
           "parent": 15,
@@ -360,15 +216,79 @@
           "reverse_cov": 1.0,
           "forward_cov": 0.004681550529535382,
           "pmi": 0.01055560757052273,
-          "recon_parent_gain": 1.229050970311057,
-          "recon_child_gain": -0.0006469467478093019,
+          "recon_parent_gain": 1.2290514090211813,
+          "recon_child_gain": -0.0006469448172344604,
           "recon_pass": false,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
           "child_label": "mathematical equations containing bolded symbols",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/200"
+        },
+        {
+          "parent": 42,
+          "child": 235,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.0008013341130097676,
+          "pmi": 0.05063143332062757,
+          "recon_parent_gain": 0.06459416402142311,
+          "recon_child_gain": 0.4836944169639985,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "code and code-like snippets, with a preference for Java-related syntax",
+          "child_label": "math-related symbols like multiplication signs and exponents.",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/42",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/235"
+        },
+        {
+          "parent": 15,
+          "child": 433,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.009841659557645491,
+          "pmi": 0.01055560757052273,
+          "recon_parent_gain": 1.6904380907248242,
+          "recon_child_gain": 0.05395238030069659,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "occurrences of the word \"then\" and nearby words",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/433"
+        },
+        {
+          "parent": 15,
+          "child": 456,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.005264143484322008,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 1.4823746474568265,
+          "recon_child_gain": 0.05045696541950901,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "mathematical fractions",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/456"
+        },
+        {
+          "parent": 15,
+          "child": 380,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.0035579784024468903,
+          "pmi": 0.01055560757052273,
+          "recon_parent_gain": 1.4729041000239853,
+          "recon_child_gain": 0.04476570391992067,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "mathematical expressions, like those found in algebra",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/380"
         },
         {
           "parent": 15,
@@ -376,15 +296,95 @@
           "reverse_cov": 1.0,
           "forward_cov": 0.010902811011006845,
           "pmi": 0.01055560757052295,
-          "recon_parent_gain": 1.6061635946443076,
-          "recon_child_gain": 0.0520045065018737,
+          "recon_parent_gain": 1.6061686697684099,
+          "recon_child_gain": 0.05200394183774419,
           "recon_pass": true,
           "freq_survival": 1.0,
-          "parent_redundancy": 0.01201730108926758,
+          "parent_redundancy": 0.012017251052289448,
           "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
           "child_label": "percentages",
           "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/395"
+        },
+        {
+          "parent": 15,
+          "child": 258,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.010132956035038805,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 1.9317801956147953,
+          "recon_child_gain": 0.06593487828069909,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "the word \"while\" or \"While\" when used to introduce a subordinate clause",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/258"
+        },
+        {
+          "parent": 15,
+          "child": 227,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.00592996400407815,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 1.9860126208047062,
+          "recon_child_gain": 0.051594638418846414,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "the word \"analysis\"",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/227"
+        },
+        {
+          "parent": 15,
+          "child": 348,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.00555543996171532,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 1.362102432525562,
+          "recon_child_gain": 0.00021394650175569845,
+          "recon_pass": false,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "references to scientific publications",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/348"
+        },
+        {
+          "parent": 15,
+          "child": 283,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.0009571169971494559,
+          "pmi": 0.01055560757052273,
+          "recon_parent_gain": 0.7241022992553613,
+          "recon_child_gain": 0.5384922731551192,
+          "recon_pass": true,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "legal citations",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/283"
+        },
+        {
+          "parent": 15,
+          "child": 188,
+          "reverse_cov": 1.0,
+          "forward_cov": 0.08297788227460935,
+          "pmi": 0.01055560757052295,
+          "recon_parent_gain": 2.4373944530079523,
+          "recon_child_gain": 0.004379683548885727,
+          "recon_pass": false,
+          "freq_survival": 1.0,
+          "parent_redundancy": 0.012017251052289448,
+          "parent_label": "technical documentation-like language, including code snippets, software names, specifications, and error messages.",
+          "child_label": "statements of statistical significance within scientific research text",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/15",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/188"
         }
       ]
     },
@@ -400,7 +400,7 @@
       },
       "joint_child": {
         "r_supp_mean": 0.9999255655533302,
-        "r_mass_mean": 0.999956743749766,
+        "r_mass_mean": 0.9999567423187049,
         "n_share_energy_ge_09": 1
       },
       "degree": {
@@ -419,7 +419,7 @@
       },
       "freq_control": {
         "n_testable": 277,
-        "mean_survival": 0.7638251637153267,
+        "mean_survival": 0.761781076660751,
         "n_freq_driven": 77,
         "frac_freq_driven": 0.2779783393501805
       },
@@ -427,7 +427,7 @@
       "sibling_redundancy": {
         "method": "global_jaccard_confounded",
         "n_parents_scored": 28,
-        "mean_redundancy": 0.03217281012159195,
+        "mean_redundancy": 0.03217281012159196,
         "n_over_global_threshold": 0
       },
       "n_superparents": 0,
@@ -440,10 +440,10 @@
           "reverse_cov": 0.8875838926174496,
           "forward_cov": 0.2357397504456328,
           "pmi": 2.9555144221190544,
-          "recon_parent_gain": 0.2693708578470047,
-          "recon_child_gain": 0.8895939055843419,
+          "recon_parent_gain": 0.2693709511016017,
+          "recon_child_gain": 0.889594534832183,
           "recon_pass": true,
-          "freq_survival": 1.0697523438544232,
+          "freq_survival": 1.0733663720431208,
           "parent_redundancy": 0.09969402578690811,
           "parent_label": "sentences starting with \"the\" followed by a noun",
           "child_label": "numbers starting with 1",
@@ -456,8 +456,8 @@
           "reverse_cov": 0.8607594936708861,
           "forward_cov": 0.029513888888888888,
           "pmi": 2.898439754861995,
-          "recon_parent_gain": 0.06276065309844585,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": 0.06276071118955434,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.4224598930481283,
           "parent_redundancy": 0.024738933100682575,
@@ -472,10 +472,10 @@
           "reverse_cov": 0.849802371541502,
           "forward_cov": 0.5748663101604278,
           "pmi": 2.912015196726247,
-          "recon_parent_gain": 0.09900150347933157,
-          "recon_child_gain": 0.30755276761258227,
+          "recon_parent_gain": 0.09900129736567262,
+          "recon_child_gain": 0.3075522149240805,
           "recon_pass": true,
-          "freq_survival": 1.0713641096841375,
+          "freq_survival": 1.0699266334440753,
           "parent_redundancy": 0.09969402578690811,
           "parent_label": "sentences starting with \"the\" followed by a noun",
           "child_label": "the numeral 1",
@@ -488,8 +488,8 @@
           "reverse_cov": 0.8356164383561644,
           "forward_cov": 0.055079006772009026,
           "pmi": 2.9081886645143755,
-          "recon_parent_gain": 0.0954207950585532,
-          "recon_child_gain": 0.08515250941046071,
+          "recon_parent_gain": 0.09542077500115102,
+          "recon_child_gain": 0.08515253875843462,
           "recon_pass": true,
           "freq_survival": 0.7853483606557377,
           "parent_redundancy": 0.021556044309829523,
@@ -504,8 +504,8 @@
           "reverse_cov": 0.8227848101265823,
           "forward_cov": 0.028966131907308377,
           "pmi": 2.8797060747547203,
-          "recon_parent_gain": 0.029340676525824817,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": 0.02934072302631546,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.44195804195804195,
           "parent_redundancy": 0.09969402578690811,
@@ -520,8 +520,8 @@
           "reverse_cov": 0.810126582278481,
           "forward_cov": 0.043243243243243246,
           "pmi": 3.280419788103181,
-          "recon_parent_gain": -0.0007403203878424461,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": -0.0007403391629883856,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.0,
           "parent_redundancy": 0.049024060272860825,
@@ -536,8 +536,8 @@
           "reverse_cov": 0.810126582278481,
           "forward_cov": 0.028893905191873587,
           "pmi": 2.877209472382106,
-          "recon_parent_gain": 0.0010255668764026522,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": 0.0010255778146881756,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.1122159090909091,
           "parent_redundancy": 0.021556044309829523,
@@ -552,8 +552,8 @@
           "reverse_cov": 0.7974683544303798,
           "forward_cov": 0.05701357466063348,
           "pmi": 3.5568681839413494,
-          "recon_parent_gain": 0.012165046459299155,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": 0.01216509963234759,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.113997113997114,
           "parent_redundancy": 0.09006260283917283,
@@ -563,45 +563,13 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
         },
         {
-          "parent": 247,
-          "child": 1694,
-          "reverse_cov": 0.7848101265822784,
-          "forward_cov": 0.0713463751438435,
-          "pmi": 3.7811253312813693,
-          "recon_parent_gain": -0.0006290605587023198,
-          "recon_child_gain": -0.007808487130188304,
-          "recon_pass": false,
-          "freq_survival": 0.11583577712609971,
-          "parent_redundancy": null,
-          "parent_label": "words or phrases indicating a high degree or manner",
-          "child_label": "references to US legal cases",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/247",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
-        },
-        {
-          "parent": 230,
-          "child": 1694,
-          "reverse_cov": 0.7848101265822784,
-          "forward_cov": 0.056210335448776065,
-          "pmi": 3.542679437293259,
-          "recon_parent_gain": -0.003668316928930147,
-          "recon_child_gain": -0.007808487130188304,
-          "recon_pass": false,
-          "freq_survival": 0.11583577712609971,
-          "parent_redundancy": 0.0,
-          "parent_label": "references to legal codes and court rules",
-          "child_label": "references to US legal cases",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/230",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
-        },
-        {
           "parent": 457,
           "child": 1694,
           "reverse_cov": 0.7848101265822784,
           "forward_cov": 0.03431101272827892,
           "pmi": 3.0490451659545332,
-          "recon_parent_gain": -0.002762798886566226,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": -0.0027628268521669858,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.0,
           "parent_redundancy": 0.10414987519359739,
@@ -611,29 +579,13 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
         },
         {
-          "parent": 354,
-          "child": 1694,
-          "reverse_cov": 0.7848101265822784,
-          "forward_cov": 0.14588235294117646,
-          "pmi": 4.496379287622345,
-          "recon_parent_gain": -0.0015884639609408517,
-          "recon_child_gain": -0.007808487130188304,
-          "recon_pass": false,
-          "freq_survival": 0.0,
-          "parent_redundancy": null,
-          "parent_label": "the word \"said\"",
-          "child_label": "references to US legal cases",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/354",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
-        },
-        {
           "parent": 488,
           "child": 1694,
           "reverse_cov": 0.7848101265822784,
           "forward_cov": 0.1082024432809773,
           "pmi": 4.197582739832022,
-          "recon_parent_gain": -0.0011718599318307878,
-          "recon_child_gain": -0.007808487130188304,
+          "recon_parent_gain": -0.0011718628425971803,
+          "recon_child_gain": -0.007808503744040833,
           "recon_pass": false,
           "freq_survival": 0.11583577712609971,
           "parent_redundancy": null,
@@ -643,15 +595,63 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
         },
         {
+          "parent": 230,
+          "child": 1694,
+          "reverse_cov": 0.7848101265822784,
+          "forward_cov": 0.056210335448776065,
+          "pmi": 3.542679437293259,
+          "recon_parent_gain": -0.003668299037221544,
+          "recon_child_gain": -0.007808503744040833,
+          "recon_pass": false,
+          "freq_survival": 0.11583577712609971,
+          "parent_redundancy": 0.0,
+          "parent_label": "references to legal codes and court rules",
+          "child_label": "references to US legal cases",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/230",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
+        },
+        {
+          "parent": 247,
+          "child": 1694,
+          "reverse_cov": 0.7848101265822784,
+          "forward_cov": 0.0713463751438435,
+          "pmi": 3.7811253312813693,
+          "recon_parent_gain": -0.0006290708867255091,
+          "recon_child_gain": -0.007808503744040833,
+          "recon_pass": false,
+          "freq_survival": 0.11583577712609971,
+          "parent_redundancy": null,
+          "parent_label": "words or phrases indicating a high degree or manner",
+          "child_label": "references to US legal cases",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/247",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
+        },
+        {
+          "parent": 354,
+          "child": 1694,
+          "reverse_cov": 0.7848101265822784,
+          "forward_cov": 0.14588235294117646,
+          "pmi": 4.496379287622345,
+          "recon_parent_gain": -0.001588477526562435,
+          "recon_child_gain": -0.007808503744040833,
+          "recon_pass": false,
+          "freq_survival": 0.0,
+          "parent_redundancy": null,
+          "parent_label": "the word \"said\"",
+          "child_label": "references to US legal cases",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/354",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1694"
+        },
+        {
           "parent": 223,
           "child": 734,
           "reverse_cov": 0.784577723378213,
           "forward_cov": 0.2188460225332878,
           "pmi": 1.4671436505335156,
-          "recon_parent_gain": 0.04752094998869584,
-          "recon_child_gain": 0.02996985823210084,
+          "recon_parent_gain": 0.047520945003195016,
+          "recon_child_gain": 0.02996986029016886,
           "recon_pass": true,
-          "freq_survival": 0.9319839845616946,
+          "freq_survival": 0.9279610321103492,
           "parent_redundancy": 0.01786927078246443,
           "parent_label": "words and phrases related to Javascript, CSS, and other web programming languages",
           "child_label": "programming-related text including \"I am trying to\".",
@@ -664,8 +664,8 @@
           "reverse_cov": 0.7785234899328859,
           "forward_cov": 0.10069444444444445,
           "pmi": 2.798023787313815,
-          "recon_parent_gain": 0.024517001851115904,
-          "recon_child_gain": 0.013365167069978551,
+          "recon_parent_gain": 0.024516990542724125,
+          "recon_child_gain": 0.013365223106090418,
           "recon_pass": true,
           "freq_survival": 0.07136015325670497,
           "parent_redundancy": 0.024738933100682575,
@@ -680,15 +680,15 @@
       "pair": "2->3",
       "n_candidate_edges": 762,
       "n_dropped_min_joint": 572,
-      "n_pairs_below_min_joint": 9265319,
+      "n_pairs_below_min_joint": 9265317,
       "independence_null": {
-        "mean_edge_pmi": 3.19272353614506,
+        "mean_edge_pmi": 3.1927530471085612,
         "n_chance_level": 0,
         "frac_chance_level": 0.0
       },
       "joint_child": {
         "r_supp_mean": 1.0,
-        "r_mass_mean": 1.0,
+        "r_mass_mean": 1.0000000007290728,
         "n_share_energy_ge_09": 2
       },
       "degree": {
@@ -700,14 +700,14 @@
         "outdeg_gini": 0.9247423173665792,
         "max_outdeg": 100
       },
-      "joint_child_cov_mean": 0.2725323711016488,
+      "joint_child_cov_mean": 0.2725409138737508,
       "reconstruction": {
         "n_pass": 239,
         "frac_pass": 0.3136482939632546
       },
       "freq_control": {
         "n_testable": 668,
-        "mean_survival": 0.6420147767372885,
+        "mean_survival": 0.6425009474287809,
         "n_freq_driven": 277,
         "frac_freq_driven": 0.41467065868263475
       },
@@ -715,7 +715,7 @@
       "sibling_redundancy": {
         "method": "global_jaccard_confounded",
         "n_parents_scored": 139,
-        "mean_redundancy": 0.25469225295632436,
+        "mean_redundancy": 0.2546922529563243,
         "n_over_global_threshold": 48
       },
       "n_superparents": 0,
@@ -728,8 +728,8 @@
           "reverse_cov": 1.0,
           "forward_cov": 0.1631578947368421,
           "pmi": 5.543757851808206,
-          "recon_parent_gain": 0.2780820295879387,
-          "recon_child_gain": 0.3157485697753902,
+          "recon_parent_gain": 0.27808202726082176,
+          "recon_child_gain": 0.31574874312491497,
           "recon_pass": true,
           "freq_survival": null,
           "parent_redundancy": null,
@@ -744,8 +744,8 @@
           "reverse_cov": 0.990909090909091,
           "forward_cov": 0.14361001317523056,
           "pmi": 3.4565004824498438,
-          "recon_parent_gain": 1.030459059623417,
-          "recon_child_gain": 0.06372542231315567,
+          "recon_parent_gain": 1.0304592652215192,
+          "recon_child_gain": 0.06372543975953053,
           "recon_pass": true,
           "freq_survival": 1.0045450719636393,
           "parent_redundancy": 0.09587493351724992,
@@ -760,8 +760,8 @@
           "reverse_cov": 0.9701492537313433,
           "forward_cov": 0.045359385903698535,
           "pmi": 3.492951146645191,
-          "recon_parent_gain": 0.011552959510380881,
-          "recon_child_gain": 0.008152393076596853,
+          "recon_parent_gain": 0.011553078785054221,
+          "recon_child_gain": 0.008152385529578872,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.5217476867306832,
@@ -771,29 +771,13 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
         },
         {
-          "parent": 1571,
-          "child": 4624,
-          "reverse_cov": 0.9701492537313433,
-          "forward_cov": 0.2181208053691275,
-          "pmi": 5.063383087967958,
-          "recon_parent_gain": 0.0018878509159948945,
-          "recon_child_gain": 0.008152393076596853,
-          "recon_pass": false,
-          "freq_survival": null,
-          "parent_redundancy": 0.12870810891784715,
-          "parent_label": "answers to programming questions",
-          "child_label": "mentions of asynchronous operations in code",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1571",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
-        },
-        {
           "parent": 1524,
           "child": 4624,
           "reverse_cov": 0.9701492537313433,
           "forward_cov": 0.22887323943661972,
           "pmi": 5.111502336312157,
-          "recon_parent_gain": 0.011293524125717885,
-          "recon_child_gain": 0.008152393076596853,
+          "recon_parent_gain": 0.011293552300705821,
+          "recon_child_gain": 0.008152385529578872,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.5751142721439002,
@@ -803,13 +787,29 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
         },
         {
+          "parent": 1571,
+          "child": 4624,
+          "reverse_cov": 0.9701492537313433,
+          "forward_cov": 0.2181208053691275,
+          "pmi": 5.063383087967958,
+          "recon_parent_gain": 0.0018878655982318535,
+          "recon_child_gain": 0.008152385529578872,
+          "recon_pass": false,
+          "freq_survival": null,
+          "parent_redundancy": 0.12870810891784715,
+          "parent_label": "answers to programming questions",
+          "child_label": "mentions of asynchronous operations in code",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/1571",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
+        },
+        {
           "parent": 767,
           "child": 5432,
           "reverse_cov": 0.96875,
           "forward_cov": 0.056363636363636366,
           "pmi": 4.449114947427595,
-          "recon_parent_gain": 0.01863637581181967,
-          "recon_child_gain": 0.00427354405084555,
+          "recon_parent_gain": 0.01863637444225178,
+          "recon_child_gain": 0.004273604750024255,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.1642065325987767,
@@ -824,8 +824,8 @@
           "reverse_cov": 0.9583333333333334,
           "forward_cov": 0.1503267973856209,
           "pmi": 4.108346475723359,
-          "recon_parent_gain": 0.2201899885200497,
-          "recon_child_gain": 0.4854165700550027,
+          "recon_parent_gain": 0.22018997867130655,
+          "recon_child_gain": 0.48541648934771797,
           "recon_pass": true,
           "freq_survival": 0.9782608695652174,
           "parent_redundancy": 0.13596491228070176,
@@ -840,8 +840,8 @@
           "reverse_cov": 0.9552238805970149,
           "forward_cov": 0.07511737089201878,
           "pmi": 3.9973858611080817,
-          "recon_parent_gain": -0.00017090740363317922,
-          "recon_child_gain": 0.008152393076596853,
+          "recon_parent_gain": -0.00017090054406635944,
+          "recon_child_gain": 0.008152385529578872,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.5217476867306832,
@@ -856,8 +856,8 @@
           "reverse_cov": 0.9454545454545454,
           "forward_cov": 0.348993288590604,
           "pmi": 4.3444517902522986,
-          "recon_parent_gain": 0.8793683978242903,
-          "recon_child_gain": 0.06372542231315567,
+          "recon_parent_gain": 0.8793685073719661,
+          "recon_child_gain": 0.06372543975953053,
           "recon_pass": true,
           "freq_survival": 1.0043225123500352,
           "parent_redundancy": 0.1694966341928446,
@@ -872,8 +872,8 @@
           "reverse_cov": 0.9444444444444444,
           "forward_cov": 0.059027777777777776,
           "pmi": 3.1247528809374834,
-          "recon_parent_gain": 0.07656439371031945,
-          "recon_child_gain": 0.023692921869559673,
+          "recon_parent_gain": 0.07655564683310835,
+          "recon_child_gain": 0.0236968223924441,
           "recon_pass": true,
           "freq_survival": 1.0147058823529413,
           "parent_redundancy": 0.039921342273539814,
@@ -888,8 +888,8 @@
           "reverse_cov": 0.9428571428571428,
           "forward_cov": 0.09141274238227147,
           "pmi": 4.843063465612877,
-          "recon_parent_gain": 0.15014166963117295,
-          "recon_child_gain": 0.06845721148722514,
+          "recon_parent_gain": 0.1501416439636062,
+          "recon_child_gain": 0.06845719357676956,
           "recon_pass": true,
           "freq_survival": 0.9722222222222222,
           "parent_redundancy": 0.0,
@@ -899,29 +899,13 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4757"
         },
         {
-          "parent": 623,
-          "child": 4624,
-          "reverse_cov": 0.9402985074626866,
-          "forward_cov": 0.15869017632241814,
-          "pmi": 4.745287750282068,
-          "recon_parent_gain": 0.003003490599216398,
-          "recon_child_gain": 0.008152393076596853,
-          "recon_pass": false,
-          "freq_survival": null,
-          "parent_redundancy": 0.5751142721439002,
-          "parent_label": "the word \"first\", sometimes followed by a verb of description",
-          "child_label": "mentions of asynchronous operations in code",
-          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/623",
-          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
-        },
-        {
           "parent": 778,
           "child": 4624,
           "reverse_cov": 0.9402985074626866,
           "forward_cov": 0.08278580814717477,
           "pmi": 4.0945906731075725,
-          "recon_parent_gain": -0.0014045939302904688,
-          "recon_child_gain": 0.008152393076596853,
+          "recon_parent_gain": -0.0014045693903887995,
+          "recon_child_gain": 0.008152385529578872,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.2534720651450728,
@@ -931,13 +915,29 @@
           "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
         },
         {
+          "parent": 623,
+          "child": 4624,
+          "reverse_cov": 0.9402985074626866,
+          "forward_cov": 0.15869017632241814,
+          "pmi": 4.745287750282068,
+          "recon_parent_gain": 0.0030034824657709227,
+          "recon_child_gain": 0.008152385529578872,
+          "recon_pass": false,
+          "freq_survival": null,
+          "parent_redundancy": 0.5751142721439002,
+          "parent_label": "the word \"first\", sometimes followed by a verb of description",
+          "child_label": "mentions of asynchronous operations in code",
+          "parent_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/623",
+          "child_url": "https://www.neuronpedia.org/gemma-2-2b/6-res-matryoshka-dc/4624"
+        },
+        {
           "parent": 1813,
           "child": 4000,
           "reverse_cov": 0.9333333333333333,
           "forward_cov": 0.038435140700068635,
           "pmi": 3.4376542462865354,
-          "recon_parent_gain": 0.15972997360482385,
-          "recon_child_gain": 0.17512785752173946,
+          "recon_parent_gain": 0.15972993933249172,
+          "recon_child_gain": 0.17512765146020887,
           "recon_pass": true,
           "freq_survival": 0.9948979591836735,
           "parent_redundancy": 0.019163150492264417,
@@ -952,8 +952,8 @@
           "reverse_cov": 0.9253731343283582,
           "forward_cov": 0.28054298642533937,
           "pmi": 5.315060988105064,
-          "recon_parent_gain": -0.000253985112512817,
-          "recon_child_gain": 0.008152393076596853,
+          "recon_parent_gain": -0.0002539776048363835,
+          "recon_child_gain": 0.008152385529578872,
           "recon_pass": false,
           "freq_survival": null,
           "parent_redundancy": 0.5751142721439002,
@@ -990,298 +990,298 @@
   "second_pass": {
     "0->1": {
       "kept_union": {
-        "r_supp_kept_mean": 0.45848257111153967,
-        "r_mass_kept_mean": 0.6042859960455437,
+        "r_supp_kept_mean": 0.4584825723459346,
+        "r_mass_kept_mean": 0.6042862381707675,
         "per_parent": [
           {
             "parent_global": 1,
             "r_supp_kept": 0.99877916440586,
-            "r_mass_kept": 0.9997380309403295
+            "r_mass_kept": 0.999737007434919
           },
           {
             "parent_global": 2,
             "r_supp_kept": 0.45329744279946166,
-            "r_mass_kept": 0.8232795589630163
+            "r_mass_kept": 0.8232818007746715
           },
           {
             "parent_global": 6,
             "r_supp_kept": 0.12667757774140753,
-            "r_mass_kept": 0.2549763352890017
+            "r_mass_kept": 0.2549763088381038
           },
           {
             "parent_global": 8,
             "r_supp_kept": 0.7105831533477321,
-            "r_mass_kept": 0.8392630929040387
+            "r_mass_kept": 0.8392616594393872
           },
           {
             "parent_global": 9,
             "r_supp_kept": 0.28308823529411764,
-            "r_mass_kept": 0.3515242712601599
+            "r_mass_kept": 0.35152683301867105
           },
           {
             "parent_global": 11,
             "r_supp_kept": 0.053515215110178385,
-            "r_mass_kept": 0.04448869544623969
+            "r_mass_kept": 0.04448869038521708
           },
           {
             "parent_global": 13,
             "r_supp_kept": 0.07953063885267275,
-            "r_mass_kept": 0.1777593902487158
+            "r_mass_kept": 0.1777594490174139
           },
           {
             "parent_global": 14,
             "r_supp_kept": 0.08444338725023787,
-            "r_mass_kept": 0.25313442438021205
+            "r_mass_kept": 0.2531337762720046
           },
           {
             "parent_global": 15,
             "r_supp_kept": 0.9998127379788185,
-            "r_mass_kept": 0.9998447855026107
+            "r_mass_kept": 0.9998446895955956
           },
           {
             "parent_global": 18,
             "r_supp_kept": 0.05487282080594456,
-            "r_mass_kept": 0.0843065376561336
+            "r_mass_kept": 0.0843066687141139
           },
           {
             "parent_global": 20,
             "r_supp_kept": 0.26572297168915066,
-            "r_mass_kept": 0.42280460682376997
+            "r_mass_kept": 0.42280490744318777
           },
           {
             "parent_global": 21,
             "r_supp_kept": 0.07248858447488585,
-            "r_mass_kept": 0.32550413518438004
+            "r_mass_kept": 0.32550416605235116
           },
           {
             "parent_global": 23,
             "r_supp_kept": 0.582654528030666,
-            "r_mass_kept": 0.7875870529985419
+            "r_mass_kept": 0.7875878516414615
           },
           {
             "parent_global": 24,
             "r_supp_kept": 0.9723892502147503,
-            "r_mass_kept": 0.9982443942084033
+            "r_mass_kept": 0.9982441445272219
           },
           {
             "parent_global": 26,
             "r_supp_kept": 0.49386176897051715,
-            "r_mass_kept": 0.6764402941460994
+            "r_mass_kept": 0.6764403127852464
           },
           {
             "parent_global": 29,
             "r_supp_kept": 0.04225352112676056,
-            "r_mass_kept": 0.5959930979136183
+            "r_mass_kept": 0.5959932519984881
           },
           {
             "parent_global": 34,
             "r_supp_kept": 0.1963898916967509,
-            "r_mass_kept": 0.14430707979988866
+            "r_mass_kept": 0.14430710092064805
           },
           {
             "parent_global": 35,
             "r_supp_kept": 0.15032912293186265,
-            "r_mass_kept": 0.25370833844389995
+            "r_mass_kept": 0.2537082666292962
           },
           {
             "parent_global": 37,
             "r_supp_kept": 0.9998262984193156,
-            "r_mass_kept": 0.9998829368344403
+            "r_mass_kept": 0.9998826992739646
           },
           {
             "parent_global": 38,
             "r_supp_kept": 0.8531696613888394,
-            "r_mass_kept": 0.9297448037508704
+            "r_mass_kept": 0.9297450213279795
           },
           {
             "parent_global": 39,
             "r_supp_kept": 0.9686433552599041,
-            "r_mass_kept": 0.993999758839025
+            "r_mass_kept": 0.9940002974227109
           },
           {
             "parent_global": 42,
             "r_supp_kept": 0.99980508089143,
-            "r_mass_kept": 0.9998573317668008
+            "r_mass_kept": 0.9998577294591935
           },
           {
             "parent_global": 43,
             "r_supp_kept": 0.4488896423122563,
-            "r_mass_kept": 0.7461844040593429
+            "r_mass_kept": 0.7461853386162641
           },
           {
             "parent_global": 45,
             "r_supp_kept": 0.2845343447113359,
-            "r_mass_kept": 0.36543078718467736
+            "r_mass_kept": 0.3654309516757608
           },
           {
             "parent_global": 49,
             "r_supp_kept": 0.09279038718291055,
-            "r_mass_kept": 0.30039383487556953
+            "r_mass_kept": 0.30039380391327514
           },
           {
             "parent_global": 52,
             "r_supp_kept": 0.05952546135701402,
-            "r_mass_kept": 0.0902622209943669
+            "r_mass_kept": 0.09026222275716898
           },
           {
             "parent_global": 53,
             "r_supp_kept": 0.23337893296853626,
-            "r_mass_kept": 0.48343162962677416
+            "r_mass_kept": 0.48343298103721805
           },
           {
             "parent_global": 61,
             "r_supp_kept": 0.2406094968107725,
-            "r_mass_kept": 0.3000356028656004
+            "r_mass_kept": 0.3000355654890649
           },
           {
             "parent_global": 62,
             "r_supp_kept": 0.4275405181592334,
-            "r_mass_kept": 0.49982182254499047
+            "r_mass_kept": 0.49982240664807603
           },
           {
             "parent_global": 63,
             "r_supp_kept": 0.2770724421209858,
-            "r_mass_kept": 0.540340123103566
+            "r_mass_kept": 0.5403476071399272
           },
           {
             "parent_global": 65,
             "r_supp_kept": 0.11798407457758787,
-            "r_mass_kept": 0.1803917594402398
+            "r_mass_kept": 0.18039150389821662
           },
           {
             "parent_global": 69,
             "r_supp_kept": 0.06856796116504854,
-            "r_mass_kept": 0.21117221479535933
+            "r_mass_kept": 0.21117226754273596
           },
           {
             "parent_global": 72,
             "r_supp_kept": 0.11024643320363164,
-            "r_mass_kept": 0.5871032828408917
+            "r_mass_kept": 0.587103180086886
           },
           {
             "parent_global": 75,
             "r_supp_kept": 0.6493427352659528,
-            "r_mass_kept": 0.8455018984966344
+            "r_mass_kept": 0.8455019860982258
           },
           {
             "parent_global": 76,
             "r_supp_kept": 0.2591602032629045,
-            "r_mass_kept": 0.3895117025246436
+            "r_mass_kept": 0.38951165022256246
           },
           {
             "parent_global": 77,
             "r_supp_kept": 0.24250427217647974,
-            "r_mass_kept": 0.46345480352167095
+            "r_mass_kept": 0.4634548749882674
           },
           {
             "parent_global": 80,
             "r_supp_kept": 0.4472430224642614,
-            "r_mass_kept": 0.6682343905456577
+            "r_mass_kept": 0.6682344671469868
           },
           {
             "parent_global": 83,
             "r_supp_kept": 0.28173828125,
-            "r_mass_kept": 0.6306184696162263
+            "r_mass_kept": 0.6306185132150232
           },
           {
             "parent_global": 85,
             "r_supp_kept": 0.5895596913300045,
-            "r_mass_kept": 0.6693971792003258
+            "r_mass_kept": 0.6693974244764458
           },
           {
             "parent_global": 88,
             "r_supp_kept": 0.63062558356676,
-            "r_mass_kept": 0.7428214405780328
+            "r_mass_kept": 0.7428196045958328
           },
           {
             "parent_global": 89,
             "r_supp_kept": 0.8000597728631201,
-            "r_mass_kept": 0.9779957576273148
+            "r_mass_kept": 0.9779952187575599
           },
           {
             "parent_global": 91,
             "r_supp_kept": 0.45718901453957994,
-            "r_mass_kept": 0.7419081015861638
+            "r_mass_kept": 0.7419083686419882
           },
           {
             "parent_global": 92,
             "r_supp_kept": 0.7080922933705699,
-            "r_mass_kept": 0.7825492478936344
+            "r_mass_kept": 0.7825496692912678
           },
           {
             "parent_global": 95,
             "r_supp_kept": 0.4958258795468098,
-            "r_mass_kept": 0.720905959473221
+            "r_mass_kept": 0.7209050544569996
           },
           {
             "parent_global": 97,
             "r_supp_kept": 0.31819389110225765,
-            "r_mass_kept": 0.5641330010214181
+            "r_mass_kept": 0.564133002375454
           },
           {
             "parent_global": 98,
             "r_supp_kept": 0.8549104223878645,
-            "r_mass_kept": 0.9496056852965854
+            "r_mass_kept": 0.9496055862994321
           },
           {
             "parent_global": 103,
             "r_supp_kept": 0.27001039501039503,
-            "r_mass_kept": 0.3128549327215607
+            "r_mass_kept": 0.3128551009829071
           },
           {
             "parent_global": 104,
             "r_supp_kept": 0.553503355704698,
-            "r_mass_kept": 0.6973732582771448
+            "r_mass_kept": 0.6973737724965448
           },
           {
             "parent_global": 105,
-            "r_supp_kept": 0.9982250907624042,
-            "r_mass_kept": 0.998936302516135
+            "r_supp_kept": 0.9982251623573071,
+            "r_mass_kept": 0.9989368266950501
           },
           {
             "parent_global": 106,
             "r_supp_kept": 0.20485282418456643,
-            "r_mass_kept": 0.30091962581303144
+            "r_mass_kept": 0.30091944895759404
           },
           {
             "parent_global": 116,
             "r_supp_kept": 0.6492775059733759,
-            "r_mass_kept": 0.7665108359300254
+            "r_mass_kept": 0.766511057535584
           },
           {
             "parent_global": 117,
             "r_supp_kept": 0.4179876335019674,
-            "r_mass_kept": 0.6710688185326129
+            "r_mass_kept": 0.6710688769592567
           },
           {
             "parent_global": 119,
             "r_supp_kept": 0.8626484018264841,
-            "r_mass_kept": 0.9618006836571287
+            "r_mass_kept": 0.9618009775934234
           },
           {
             "parent_global": 123,
             "r_supp_kept": 0.18524970963995355,
-            "r_mass_kept": 0.3879927297211953
+            "r_mass_kept": 0.3879934102101096
           },
           {
             "parent_global": 124,
             "r_supp_kept": 0.4892450442851118,
-            "r_mass_kept": 0.7580054724652276
+            "r_mass_kept": 0.7580052055483941
           },
           {
             "parent_global": 125,
             "r_supp_kept": 0.7258197396605701,
-            "r_mass_kept": 0.9292747039817082
+            "r_mass_kept": 0.9292750435722124
           },
           {
             "parent_global": 126,
             "r_supp_kept": 0.9688133629429372,
-            "r_mass_kept": 0.9901419465663075
+            "r_mass_kept": 0.9901424426682841
           },
           {
             "parent_global": 127,
             "r_supp_kept": 0.7286368945996945,
-            "r_mass_kept": 0.8661141874463477
+            "r_mass_kept": 0.8661137683426722
           }
         ]
       },
@@ -1294,7 +1294,7 @@
           "strict": true,
           "parent_global": 15,
           "n_kids_scored": 382,
-          "conditioned_redundancy": 0.011961762328726006
+          "conditioned_redundancy": 0.011961711640504497
         },
         {
           "parent_local": 42,
@@ -1304,7 +1304,7 @@
           "strict": true,
           "parent_global": 42,
           "n_kids_scored": 382,
-          "conditioned_redundancy": 0.011918738947850602
+          "conditioned_redundancy": 0.011918685530626085
         },
         {
           "parent_local": 37,
@@ -1314,7 +1314,7 @@
           "strict": true,
           "parent_global": 37,
           "n_kids_scored": 380,
-          "conditioned_redundancy": 0.012153818103245022
+          "conditioned_redundancy": 0.012153814822212098
         },
         {
           "parent_local": 1,
@@ -1324,17 +1324,17 @@
           "strict": true,
           "parent_global": 1,
           "n_kids_scored": 318,
-          "conditioned_redundancy": 0.014517036614163292
+          "conditioned_redundancy": 0.014517032883526968
         },
         {
           "parent_local": 105,
           "outdeg": 280,
           "outdeg_frac": 0.7291666666666666,
-          "fire_frac": 0.5103868563546149,
+          "fire_frac": 0.5104074447715715,
           "strict": true,
           "parent_global": 105,
           "n_kids_scored": 280,
-          "conditioned_redundancy": 0.012889873616533492
+          "conditioned_redundancy": 0.012889944619307184
         }
       ],
       "sres": {
@@ -1349,497 +1349,497 @@
     "1->2": {
       "kept_union": {
         "r_supp_kept_mean": 0.11625681600989742,
-        "r_mass_kept_mean": 0.19058845366788524,
+        "r_mass_kept_mean": 0.1905883356496318,
         "per_parent": [
           {
             "parent_global": 131,
             "r_supp_kept": 0.03569525839104955,
-            "r_mass_kept": 0.007062192665459972
+            "r_mass_kept": 0.00706219047467566
           },
           {
             "parent_global": 134,
             "r_supp_kept": 0.12002167434299647,
-            "r_mass_kept": 0.31177413511892715
+            "r_mass_kept": 0.3117751362931175
           },
           {
             "parent_global": 137,
             "r_supp_kept": 0.025803722504230117,
-            "r_mass_kept": 0.0036222486963843697
+            "r_mass_kept": 0.0036222478880091244
           },
           {
             "parent_global": 138,
             "r_supp_kept": 0.04060586529165324,
-            "r_mass_kept": 0.11280418774402134
+            "r_mass_kept": 0.11280420416850617
           },
           {
             "parent_global": 139,
             "r_supp_kept": 0.26230248306997744,
-            "r_mass_kept": 0.5272513845211598
+            "r_mass_kept": 0.5272564307195385
           },
           {
             "parent_global": 143,
             "r_supp_kept": 0.09963436928702012,
-            "r_mass_kept": 0.14230267086011372
+            "r_mass_kept": 0.1423026371344783
           },
           {
             "parent_global": 151,
             "r_supp_kept": 0.20833333333333334,
-            "r_mass_kept": 0.2031526059292518
+            "r_mass_kept": 0.20315261124225897
           },
           {
             "parent_global": 152,
             "r_supp_kept": 0.021219265746042437,
-            "r_mass_kept": 0.0076161481251692635
+            "r_mass_kept": 0.0076161471316782345
           },
           {
             "parent_global": 161,
             "r_supp_kept": 0.08288043478260869,
-            "r_mass_kept": 0.014020546974761568
+            "r_mass_kept": 0.01402054190446681
           },
           {
             "parent_global": 162,
             "r_supp_kept": 0.07511497189575882,
-            "r_mass_kept": 0.16416606798547403
+            "r_mass_kept": 0.1641672210305003
           },
           {
             "parent_global": 163,
             "r_supp_kept": 0.02510460251046025,
-            "r_mass_kept": 0.11799909563501505
+            "r_mass_kept": 0.11799908568618474
           },
           {
             "parent_global": 166,
             "r_supp_kept": 0.05742296918767507,
-            "r_mass_kept": 0.25186945339434713
+            "r_mass_kept": 0.2518695818945386
           },
           {
             "parent_global": 167,
             "r_supp_kept": 0.01889920424403183,
-            "r_mass_kept": 0.036026217551208946
+            "r_mass_kept": 0.03602621958069227
           },
           {
             "parent_global": 168,
             "r_supp_kept": 0.01004079071226859,
-            "r_mass_kept": 0.014739086584738544
+            "r_mass_kept": 0.014739087132572179
           },
           {
             "parent_global": 170,
             "r_supp_kept": 0.0432937181663837,
-            "r_mass_kept": 0.08218659769691292
+            "r_mass_kept": 0.0821865843815663
           },
           {
             "parent_global": 172,
             "r_supp_kept": 0.1328,
-            "r_mass_kept": 0.22329126546571115
+            "r_mass_kept": 0.2232912836901511
           },
           {
             "parent_global": 175,
             "r_supp_kept": 0.1525,
-            "r_mass_kept": 0.016492105075856047
+            "r_mass_kept": 0.016492105838986047
           },
           {
             "parent_global": 176,
             "r_supp_kept": 0.15341701534170155,
-            "r_mass_kept": 0.6746637684525925
+            "r_mass_kept": 0.6746493832473613
           },
           {
             "parent_global": 180,
             "r_supp_kept": 0.07686274509803921,
-            "r_mass_kept": 0.2688690255466235
+            "r_mass_kept": 0.2688690719675118
           },
           {
             "parent_global": 185,
             "r_supp_kept": 0.14096916299559473,
-            "r_mass_kept": 0.014554567350212924
+            "r_mass_kept": 0.014554571329012604
           },
           {
             "parent_global": 187,
             "r_supp_kept": 0.03147574819401445,
-            "r_mass_kept": 0.0018202385051699257
+            "r_mass_kept": 0.0018202385081981128
           },
           {
             "parent_global": 190,
             "r_supp_kept": 0.029888983774551667,
-            "r_mass_kept": 0.0017814531191861277
+            "r_mass_kept": 0.0017814529020686672
           },
           {
             "parent_global": 196,
             "r_supp_kept": 0.06123222748815166,
-            "r_mass_kept": 0.12049106367823482
+            "r_mass_kept": 0.12049109490320334
           },
           {
             "parent_global": 202,
             "r_supp_kept": 0.08310626702997276,
-            "r_mass_kept": 0.02448106685484016
+            "r_mass_kept": 0.02448107159763188
           },
           {
             "parent_global": 204,
             "r_supp_kept": 0.11936586882188374,
-            "r_mass_kept": 0.2675834777019313
+            "r_mass_kept": 0.26758356609585116
           },
           {
             "parent_global": 205,
             "r_supp_kept": 0.04718543046357616,
-            "r_mass_kept": 0.15146304957480797
+            "r_mass_kept": 0.15146304874269553
           },
           {
             "parent_global": 207,
             "r_supp_kept": 0.007766503820618815,
-            "r_mass_kept": 0.0035777742824862594
+            "r_mass_kept": 0.003577774536554828
           },
           {
             "parent_global": 216,
             "r_supp_kept": 0.5802139037433155,
-            "r_mass_kept": 0.9687624084979084
+            "r_mass_kept": 0.9687622855080872
           },
           {
             "parent_global": 219,
             "r_supp_kept": 0.13800904977375567,
-            "r_mass_kept": 0.019588137170534366
+            "r_mass_kept": 0.01958816243850312
           },
           {
             "parent_global": 221,
             "r_supp_kept": 0.01655933762649494,
-            "r_mass_kept": 0.04458285654770648
+            "r_mass_kept": 0.04458284507012223
           },
           {
             "parent_global": 222,
             "r_supp_kept": 0.058008213552361396,
-            "r_mass_kept": 0.15842377864032128
+            "r_mass_kept": 0.15842372149677836
           },
           {
             "parent_global": 223,
             "r_supp_kept": 0.4721748036872653,
-            "r_mass_kept": 0.5862102350130128
+            "r_mass_kept": 0.5862094459542846
           },
           {
             "parent_global": 225,
             "r_supp_kept": 0.13581244947453516,
-            "r_mass_kept": 0.27558012313069563
+            "r_mass_kept": 0.2755801196464822
           },
           {
             "parent_global": 230,
             "r_supp_kept": 0.11332728921124206,
-            "r_mass_kept": 0.026355217229948057
+            "r_mass_kept": 0.02635520986646667
           },
           {
             "parent_global": 233,
             "r_supp_kept": 0.14125799573560768,
-            "r_mass_kept": 0.3587682215593836
+            "r_mass_kept": 0.3587681521903085
           },
           {
             "parent_global": 238,
             "r_supp_kept": 0.16010498687664043,
-            "r_mass_kept": 0.06649871715727684
+            "r_mass_kept": 0.0664986890608228
           },
           {
             "parent_global": 245,
             "r_supp_kept": 0.00678485445392865,
-            "r_mass_kept": 0.013319762852000898
+            "r_mass_kept": 0.013319764015930729
           },
           {
             "parent_global": 247,
             "r_supp_kept": 0.0713463751438435,
-            "r_mass_kept": 0.005030879883956532
+            "r_mass_kept": 0.005030879768252124
           },
           {
             "parent_global": 248,
             "r_supp_kept": 0.023390203632361033,
-            "r_mass_kept": 0.06683896410206763
+            "r_mass_kept": 0.06683897794413084
           },
           {
             "parent_global": 250,
             "r_supp_kept": 0.11475409836065574,
-            "r_mass_kept": 0.3655922804506114
+            "r_mass_kept": 0.36558330167040953
           },
           {
             "parent_global": 252,
             "r_supp_kept": 0.13169984686064318,
-            "r_mass_kept": 0.341501449811601
+            "r_mass_kept": 0.34150152449537263
           },
           {
             "parent_global": 253,
             "r_supp_kept": 0.08051884483602545,
-            "r_mass_kept": 0.2504466139279605
+            "r_mass_kept": 0.25044664007418865
           },
           {
             "parent_global": 263,
             "r_supp_kept": 0.1571072319201995,
-            "r_mass_kept": 0.054546581467652996
+            "r_mass_kept": 0.05454658173659664
           },
           {
             "parent_global": 264,
             "r_supp_kept": 0.08314855875831485,
-            "r_mass_kept": 0.03845344732311296
+            "r_mass_kept": 0.038453474071539685
           },
           {
             "parent_global": 265,
             "r_supp_kept": 0.05977584059775841,
-            "r_mass_kept": 0.2556130717414548
+            "r_mass_kept": 0.2556130665112723
           },
           {
             "parent_global": 266,
             "r_supp_kept": 0.2106280193236715,
-            "r_mass_kept": 0.21099358656056588
+            "r_mass_kept": 0.21099346262262914
           },
           {
             "parent_global": 268,
             "r_supp_kept": 0.024196747322491077,
-            "r_mass_kept": 0.004285891974488206
+            "r_mass_kept": 0.004285891147548213
           },
           {
             "parent_global": 271,
             "r_supp_kept": 0.16939890710382513,
-            "r_mass_kept": 0.08328448933986615
+            "r_mass_kept": 0.08328455901892305
           },
           {
             "parent_global": 274,
             "r_supp_kept": 0.21602787456445993,
-            "r_mass_kept": 0.10072234292003374
+            "r_mass_kept": 0.10072234867828354
           },
           {
             "parent_global": 284,
             "r_supp_kept": 0.09854604200323101,
-            "r_mass_kept": 0.008582550051905915
+            "r_mass_kept": 0.008582548193273027
           },
           {
             "parent_global": 286,
             "r_supp_kept": 0.07196627521830774,
-            "r_mass_kept": 0.20602239130392166
+            "r_mass_kept": 0.206021249480084
           },
           {
             "parent_global": 287,
             "r_supp_kept": 0.17104072398190046,
-            "r_mass_kept": 0.538783006748938
+            "r_mass_kept": 0.5387828442627912
           },
           {
             "parent_global": 300,
             "r_supp_kept": 0.07473982970671712,
-            "r_mass_kept": 0.15467815229399104
+            "r_mass_kept": 0.15467812376705206
           },
           {
             "parent_global": 302,
             "r_supp_kept": 0.3871527777777778,
-            "r_mass_kept": 0.5831415443823487
+            "r_mass_kept": 0.5831412888170364
           },
           {
             "parent_global": 305,
             "r_supp_kept": 0.03001667593107282,
-            "r_mass_kept": 0.21993864195793889
+            "r_mass_kept": 0.21993867508381768
           },
           {
             "parent_global": 311,
             "r_supp_kept": 0.3216216216216216,
-            "r_mass_kept": 0.41123631502840235
+            "r_mass_kept": 0.41123646018108767
           },
           {
             "parent_global": 312,
             "r_supp_kept": 0.08458498023715415,
-            "r_mass_kept": 0.09324312554243262
+            "r_mass_kept": 0.09324258965683345
           },
           {
             "parent_global": 315,
             "r_supp_kept": 0.06631382316313823,
-            "r_mass_kept": 0.1816782185067488
+            "r_mass_kept": 0.18167825563701398
           },
           {
             "parent_global": 316,
             "r_supp_kept": 0.044929396662387676,
-            "r_mass_kept": 0.10505290427998193
+            "r_mass_kept": 0.10505414747040302
           },
           {
             "parent_global": 320,
             "r_supp_kept": 0.05570776255707763,
-            "r_mass_kept": 0.0018550559801327345
+            "r_mass_kept": 0.0018550552728559169
           },
           {
             "parent_global": 323,
             "r_supp_kept": 0.0728476821192053,
-            "r_mass_kept": 0.3268793400995176
+            "r_mass_kept": 0.32687928786073167
           },
           {
             "parent_global": 324,
             "r_supp_kept": 0.10945273631840796,
-            "r_mass_kept": 0.10366079798754595
+            "r_mass_kept": 0.10366081914030777
           },
           {
             "parent_global": 327,
             "r_supp_kept": 0.09860788863109049,
-            "r_mass_kept": 0.373958761454067
+            "r_mass_kept": 0.37395870569654527
           },
           {
             "parent_global": 332,
             "r_supp_kept": 0.07840696950840075,
-            "r_mass_kept": 0.11763672447381086
+            "r_mass_kept": 0.1176367394466147
           },
           {
             "parent_global": 335,
             "r_supp_kept": 0.01762669184765502,
-            "r_mass_kept": 0.09298302598141106
+            "r_mass_kept": 0.0929830163237593
           },
           {
             "parent_global": 337,
             "r_supp_kept": 0.07367149758454106,
-            "r_mass_kept": 0.004265211234225698
+            "r_mass_kept": 0.004265212322591545
           },
           {
             "parent_global": 340,
             "r_supp_kept": 0.04830917874396135,
-            "r_mass_kept": 0.15791735723658049
+            "r_mass_kept": 0.1579174004789302
           },
           {
             "parent_global": 342,
             "r_supp_kept": 0.07943114810960805,
-            "r_mass_kept": 0.10201248512394785
+            "r_mass_kept": 0.10201247963267675
           },
           {
             "parent_global": 349,
             "r_supp_kept": 0.19243986254295534,
-            "r_mass_kept": 0.7621806071017222
+            "r_mass_kept": 0.7621880769094157
           },
           {
             "parent_global": 352,
             "r_supp_kept": 0.044444444444444446,
-            "r_mass_kept": 0.006804937343706071
+            "r_mass_kept": 0.006804936135579525
           },
           {
             "parent_global": 354,
             "r_supp_kept": 0.14588235294117646,
-            "r_mass_kept": 0.0062598197471506216
+            "r_mass_kept": 0.006259820454631547
           },
           {
             "parent_global": 356,
             "r_supp_kept": 0.06755753526354863,
-            "r_mass_kept": 0.07647894838075336
+            "r_mass_kept": 0.0764789524761813
           },
           {
             "parent_global": 362,
             "r_supp_kept": 0.1420034361694181,
-            "r_mass_kept": 0.2449804846201762
+            "r_mass_kept": 0.24497997532564303
           },
           {
             "parent_global": 363,
             "r_supp_kept": 0.27837514934289126,
-            "r_mass_kept": 0.4938063564779241
+            "r_mass_kept": 0.4938064041909139
           },
           {
             "parent_global": 372,
             "r_supp_kept": 0.03905447070914697,
-            "r_mass_kept": 0.003020340258846761
+            "r_mass_kept": 0.0030203391565695025
           },
           {
             "parent_global": 373,
             "r_supp_kept": 0.19373656739330672,
-            "r_mass_kept": 0.2676638396667946
+            "r_mass_kept": 0.26766322583072477
           },
           {
             "parent_global": 378,
             "r_supp_kept": 0.22184300341296928,
-            "r_mass_kept": 0.8030722008401122
+            "r_mass_kept": 0.8030720725524694
           },
           {
             "parent_global": 389,
             "r_supp_kept": 0.04636459430979979,
-            "r_mass_kept": 0.2091677716133733
+            "r_mass_kept": 0.20916781537088075
           },
           {
             "parent_global": 401,
             "r_supp_kept": 0.6344451250069603,
-            "r_mass_kept": 0.6715466602278499
+            "r_mass_kept": 0.671546700025115
           },
           {
             "parent_global": 405,
             "r_supp_kept": 0.06400839454354669,
-            "r_mass_kept": 0.0020841240865640677
+            "r_mass_kept": 0.0020841237376236963
           },
           {
             "parent_global": 406,
             "r_supp_kept": 0.0867320598864223,
-            "r_mass_kept": 0.1933766968435165
+            "r_mass_kept": 0.1933767499798178
           },
           {
             "parent_global": 409,
             "r_supp_kept": 0.02568154879494271,
-            "r_mass_kept": 0.044429623941422206
+            "r_mass_kept": 0.04442961163853499
           },
           {
             "parent_global": 417,
             "r_supp_kept": 0.04137039431157078,
-            "r_mass_kept": 0.0023537653269168437
+            "r_mass_kept": 0.002353764849220442
           },
           {
             "parent_global": 419,
             "r_supp_kept": 0.057971014492753624,
-            "r_mass_kept": 0.15257168404028182
+            "r_mass_kept": 0.15257161564008204
           },
           {
             "parent_global": 427,
             "r_supp_kept": 0.026790595954073265,
-            "r_mass_kept": 0.03136449587857288
+            "r_mass_kept": 0.031364505031536004
           },
           {
             "parent_global": 438,
             "r_supp_kept": 0.03331141792680254,
-            "r_mass_kept": 0.0433538002679859
+            "r_mass_kept": 0.04335372812106166
           },
           {
             "parent_global": 446,
             "r_supp_kept": 0.18471760797342193,
-            "r_mass_kept": 0.33064558133180066
+            "r_mass_kept": 0.3306453609286573
           },
           {
             "parent_global": 457,
             "r_supp_kept": 0.28389596015495294,
-            "r_mass_kept": 0.5300180232629135
+            "r_mass_kept": 0.5300182420449032
           },
           {
             "parent_global": 464,
             "r_supp_kept": 0.20350877192982456,
-            "r_mass_kept": 0.3339604020510835
+            "r_mass_kept": 0.33396033784487034
           },
           {
             "parent_global": 472,
             "r_supp_kept": 0.07807807807807808,
-            "r_mass_kept": 0.2288212254423303
+            "r_mass_kept": 0.22882163004403963
           },
           {
             "parent_global": 475,
             "r_supp_kept": 0.05528777998298837,
-            "r_mass_kept": 0.0860479356795811
+            "r_mass_kept": 0.08604728221478533
           },
           {
             "parent_global": 477,
             "r_supp_kept": 0.038623595505617975,
-            "r_mass_kept": 0.19380852441643215
+            "r_mass_kept": 0.1938085219200186
           },
           {
             "parent_global": 479,
             "r_supp_kept": 0.4604385128693994,
-            "r_mass_kept": 0.5690705057177136
+            "r_mass_kept": 0.5690705614987661
           },
           {
             "parent_global": 480,
             "r_supp_kept": 0.12473662031184155,
-            "r_mass_kept": 0.22236638913841286
+            "r_mass_kept": 0.22236678709176946
           },
           {
             "parent_global": 485,
             "r_supp_kept": 0.0605759682224429,
-            "r_mass_kept": 0.006173610127709589
+            "r_mass_kept": 0.006173610971853081
           },
           {
             "parent_global": 488,
             "r_supp_kept": 0.1082024432809773,
-            "r_mass_kept": 0.008178357879164476
+            "r_mass_kept": 0.008178355805365889
           },
           {
             "parent_global": 497,
             "r_supp_kept": 0.11225997045790251,
-            "r_mass_kept": 0.2194530097093872
+            "r_mass_kept": 0.21945261948443004
           },
           {
             "parent_global": 499,
             "r_supp_kept": 0.028668941979522185,
-            "r_mass_kept": 0.09002257597194746
+            "r_mass_kept": 0.09002257465510527
           }
         ]
       },
@@ -1855,1178 +1855,1178 @@
     },
     "2->3": {
       "kept_union": {
-        "r_supp_kept_mean": 0.162227983952192,
-        "r_mass_kept_mean": 0.27800619075550476,
+        "r_supp_kept_mean": 0.16223669715263705,
+        "r_mass_kept_mean": 0.27800658126425054,
         "per_parent": [
           {
             "parent_global": 513,
             "r_supp_kept": 0.07901554404145078,
-            "r_mass_kept": 0.29233079442792365
+            "r_mass_kept": 0.29233076005299163
           },
           {
             "parent_global": 519,
             "r_supp_kept": 0.11231101511879049,
-            "r_mass_kept": 0.3340480368518006
+            "r_mass_kept": 0.3340480138182993
           },
           {
             "parent_global": 522,
             "r_supp_kept": 0.12103746397694524,
-            "r_mass_kept": 0.4503508638339135
+            "r_mass_kept": 0.4503506728684939
           },
           {
             "parent_global": 523,
             "r_supp_kept": 0.09937888198757763,
-            "r_mass_kept": 0.06774027025034024
+            "r_mass_kept": 0.06774027102207306
           },
           {
             "parent_global": 524,
             "r_supp_kept": 0.2210144927536232,
-            "r_mass_kept": 0.016969915800744244
+            "r_mass_kept": 0.016969907551596695
           },
           {
             "parent_global": 528,
             "r_supp_kept": 0.14485981308411214,
-            "r_mass_kept": 0.6151074137301407
+            "r_mass_kept": 0.6151072639044654
           },
           {
             "parent_global": 541,
             "r_supp_kept": 0.03730445246690734,
-            "r_mass_kept": 0.27262345374566577
+            "r_mass_kept": 0.27262351522757156
           },
           {
             "parent_global": 545,
             "r_supp_kept": 0.4568790812879982,
-            "r_mass_kept": 0.585757875991984
+            "r_mass_kept": 0.585757643717443
           },
           {
             "parent_global": 550,
             "r_supp_kept": 0.1987179487179487,
-            "r_mass_kept": 0.014657344132734758
+            "r_mass_kept": 0.01465734543295761
           },
           {
             "parent_global": 553,
             "r_supp_kept": 0.06441717791411043,
-            "r_mass_kept": 0.11853065529531846
+            "r_mass_kept": 0.11853072452166452
           },
           {
             "parent_global": 561,
             "r_supp_kept": 0.25630252100840334,
-            "r_mass_kept": 0.21368690965633305
+            "r_mass_kept": 0.21368719343727374
           },
           {
             "parent_global": 583,
             "r_supp_kept": 0.023227383863080684,
-            "r_mass_kept": 0.10763619418600745
+            "r_mass_kept": 0.1076370592090805
           },
           {
             "parent_global": 594,
             "r_supp_kept": 0.04062909567496723,
-            "r_mass_kept": 0.17723813779520187
+            "r_mass_kept": 0.17723820870984286
           },
           {
             "parent_global": 596,
             "r_supp_kept": 0.07708779443254818,
-            "r_mass_kept": 0.03249166775828853
+            "r_mass_kept": 0.032492051921048065
           },
           {
             "parent_global": 615,
             "r_supp_kept": 0.3237250554323725,
-            "r_mass_kept": 0.0642764914842103
+            "r_mass_kept": 0.06427650688223996
           },
           {
             "parent_global": 616,
             "r_supp_kept": 0.04590570719602978,
-            "r_mass_kept": 0.0061874426979591085
+            "r_mass_kept": 0.006187440454944215
           },
           {
             "parent_global": 623,
             "r_supp_kept": 0.1712846347607053,
-            "r_mass_kept": 0.03304557722180999
+            "r_mass_kept": 0.033045563837001676
           },
           {
             "parent_global": 634,
             "r_supp_kept": 0.1096305269533616,
-            "r_mass_kept": 0.24467740277105474
+            "r_mass_kept": 0.2446773758392097
           },
           {
             "parent_global": 636,
             "r_supp_kept": 0.1152,
-            "r_mass_kept": 0.5001380018969593
+            "r_mass_kept": 0.5001380227674674
           },
           {
             "parent_global": 637,
             "r_supp_kept": 0.048556430446194225,
-            "r_mass_kept": 0.19690848183472012
+            "r_mass_kept": 0.19690843870905314
           },
           {
             "parent_global": 660,
             "r_supp_kept": 0.12756714060031596,
-            "r_mass_kept": 0.2035959652412013
+            "r_mass_kept": 0.20359453345173192
           },
           {
             "parent_global": 670,
             "r_supp_kept": 0.1355421686746988,
-            "r_mass_kept": 0.4282652636454597
+            "r_mass_kept": 0.42826521338987616
           },
           {
             "parent_global": 673,
             "r_supp_kept": 0.34278668310727495,
-            "r_mass_kept": 0.7673025873708058
+            "r_mass_kept": 0.767310005571801
           },
           {
             "parent_global": 676,
             "r_supp_kept": 0.2221153846153846,
-            "r_mass_kept": 0.5701391726150907
+            "r_mass_kept": 0.5701390248242681
           },
           {
             "parent_global": 680,
             "r_supp_kept": 0.012987012987012988,
-            "r_mass_kept": 0.01435344137584676
+            "r_mass_kept": 0.014353919082551429
           },
           {
             "parent_global": 687,
             "r_supp_kept": 0.07389162561576355,
-            "r_mass_kept": 0.0752028719690664
+            "r_mass_kept": 0.07520285930114465
           },
           {
             "parent_global": 689,
             "r_supp_kept": 0.08755129958960328,
-            "r_mass_kept": 0.02170510206183307
+            "r_mass_kept": 0.02170510691935607
           },
           {
             "parent_global": 699,
             "r_supp_kept": 0.1303030303030303,
-            "r_mass_kept": 0.3659299592502524
+            "r_mass_kept": 0.3659298877918469
           },
           {
             "parent_global": 706,
             "r_supp_kept": 0.09177215189873418,
-            "r_mass_kept": 0.2522897596550669
+            "r_mass_kept": 0.2522896633245437
           },
           {
             "parent_global": 710,
             "r_supp_kept": 0.11879049676025918,
-            "r_mass_kept": 0.2703952453118409
+            "r_mass_kept": 0.2703952679230111
           },
           {
             "parent_global": 713,
             "r_supp_kept": 0.12822624931356397,
-            "r_mass_kept": 0.30470855499513605
+            "r_mass_kept": 0.3047103438868554
           },
           {
             "parent_global": 720,
             "r_supp_kept": 0.21468926553672316,
-            "r_mass_kept": 0.47536842987692995
+            "r_mass_kept": 0.4753681087551043
           },
           {
             "parent_global": 722,
             "r_supp_kept": 0.11319534282018111,
-            "r_mass_kept": 0.32610577133686114
+            "r_mass_kept": 0.326105659053072
           },
           {
             "parent_global": 727,
             "r_supp_kept": 0.07235338918507235,
-            "r_mass_kept": 0.42035362864114273
+            "r_mass_kept": 0.420353580045493
           },
           {
             "parent_global": 733,
             "r_supp_kept": 0.42162162162162165,
-            "r_mass_kept": 0.8424497786279871
+            "r_mass_kept": 0.842449657521777
           },
           {
             "parent_global": 734,
             "r_supp_kept": 0.08935128518971848,
-            "r_mass_kept": 0.1962367312157858
+            "r_mass_kept": 0.19623680707292057
           },
           {
             "parent_global": 747,
             "r_supp_kept": 0.0407911001236094,
-            "r_mass_kept": 0.19441771139797487
+            "r_mass_kept": 0.19441875263407618
           },
           {
             "parent_global": 754,
             "r_supp_kept": 0.08291873963515754,
-            "r_mass_kept": 0.29102557628702275
+            "r_mass_kept": 0.2910255359274088
           },
           {
             "parent_global": 767,
             "r_supp_kept": 0.32181818181818184,
-            "r_mass_kept": 0.3336803537486313
+            "r_mass_kept": 0.3336803712903258
           },
           {
             "parent_global": 776,
             "r_supp_kept": 0.6151866151866152,
-            "r_mass_kept": 0.8163743059087595
+            "r_mass_kept": 0.8163727264669598
           },
           {
             "parent_global": 778,
             "r_supp_kept": 0.18922470433639949,
-            "r_mass_kept": 0.14582213642875205
+            "r_mass_kept": 0.14582229827658355
           },
           {
             "parent_global": 783,
             "r_supp_kept": 0.02384393063583815,
-            "r_mass_kept": 0.06514060626830935
+            "r_mass_kept": 0.06514061285431236
           },
           {
             "parent_global": 789,
             "r_supp_kept": 0.027507405840033854,
-            "r_mass_kept": 0.04653213738499998
+            "r_mass_kept": 0.04653214340920334
           },
           {
             "parent_global": 790,
             "r_supp_kept": 0.08637236084452975,
-            "r_mass_kept": 0.33661029538202175
+            "r_mass_kept": 0.33661030987258445
           },
           {
             "parent_global": 793,
             "r_supp_kept": 0.35336194563662376,
-            "r_mass_kept": 0.7681330466269312
+            "r_mass_kept": 0.7681349760040918
           },
           {
             "parent_global": 794,
             "r_supp_kept": 0.03877679697351828,
-            "r_mass_kept": 0.07149578618871753
+            "r_mass_kept": 0.07149578086595855
           },
           {
             "parent_global": 798,
             "r_supp_kept": 0.01849217638691323,
-            "r_mass_kept": 0.02199022037593452
+            "r_mass_kept": 0.021990218268449335
           },
           {
             "parent_global": 820,
             "r_supp_kept": 0.07859358841778696,
-            "r_mass_kept": 0.17995907183064377
+            "r_mass_kept": 0.17995904152528666
           },
           {
             "parent_global": 824,
             "r_supp_kept": 0.16378162450066577,
-            "r_mass_kept": 0.5813595958977856
+            "r_mass_kept": 0.5813594156932788
           },
           {
             "parent_global": 844,
             "r_supp_kept": 0.19195046439628483,
-            "r_mass_kept": 0.13268109228123853
+            "r_mass_kept": 0.1326809461209117
           },
           {
             "parent_global": 854,
             "r_supp_kept": 0.05592105263157895,
-            "r_mass_kept": 0.23693866507823033
+            "r_mass_kept": 0.23693872200865893
           },
           {
             "parent_global": 863,
-            "r_supp_kept": 0.4844285269386484,
-            "r_mass_kept": 0.6555992401214032
+            "r_supp_kept": 0.48435310602522186,
+            "r_mass_kept": 0.6555845637821845
           },
           {
             "parent_global": 871,
             "r_supp_kept": 0.021779713752333542,
-            "r_mass_kept": 0.04939123864283438
+            "r_mass_kept": 0.049391241257509724
           },
           {
             "parent_global": 873,
             "r_supp_kept": 0.05743740795287187,
-            "r_mass_kept": 0.05174366837989545
+            "r_mass_kept": 0.05174369111875251
           },
           {
             "parent_global": 876,
             "r_supp_kept": 0.04,
-            "r_mass_kept": 0.09605795718092604
+            "r_mass_kept": 0.09605791827909593
           },
           {
             "parent_global": 877,
             "r_supp_kept": 0.24609375,
-            "r_mass_kept": 0.6420310579292556
+            "r_mass_kept": 0.6420314911383336
           },
           {
             "parent_global": 882,
             "r_supp_kept": 0.121524201853759,
-            "r_mass_kept": 0.33524212322823005
+            "r_mass_kept": 0.33524196547346446
           },
           {
             "parent_global": 892,
             "r_supp_kept": 0.06287069988137604,
-            "r_mass_kept": 0.07344958704074889
+            "r_mass_kept": 0.07344952792071192
           },
           {
             "parent_global": 904,
             "r_supp_kept": 0.07731958762886598,
-            "r_mass_kept": 0.18983368674720522
+            "r_mass_kept": 0.18983371876888938
           },
           {
             "parent_global": 912,
             "r_supp_kept": 0.1868421052631579,
-            "r_mass_kept": 0.6007654538991902
+            "r_mass_kept": 0.6007652488123044
           },
           {
             "parent_global": 918,
             "r_supp_kept": 0.2155688622754491,
-            "r_mass_kept": 0.07990511123593681
+            "r_mass_kept": 0.07990528501994065
           },
           {
             "parent_global": 919,
             "r_supp_kept": 0.09798270893371758,
-            "r_mass_kept": 0.387654311717512
+            "r_mass_kept": 0.3876543097670504
           },
           {
             "parent_global": 920,
             "r_supp_kept": 0.08209959623149395,
-            "r_mass_kept": 0.037448677009100845
+            "r_mass_kept": 0.0374486657607042
           },
           {
             "parent_global": 924,
             "r_supp_kept": 0.3519163763066202,
-            "r_mass_kept": 0.5975437878811501
+            "r_mass_kept": 0.5975433496584996
           },
           {
             "parent_global": 926,
             "r_supp_kept": 0.05389221556886228,
-            "r_mass_kept": 0.5956378617647161
+            "r_mass_kept": 0.5956380488148592
           },
           {
             "parent_global": 933,
             "r_supp_kept": 0.13580246913580246,
-            "r_mass_kept": 0.08656518405242025
+            "r_mass_kept": 0.08656516983467887
           },
           {
             "parent_global": 944,
             "r_supp_kept": 0.09511844938980617,
-            "r_mass_kept": 0.09489421957714503
+            "r_mass_kept": 0.09489633844110293
           },
           {
             "parent_global": 962,
             "r_supp_kept": 0.06622516556291391,
-            "r_mass_kept": 0.06050260054737495
+            "r_mass_kept": 0.06050261153773318
           },
           {
             "parent_global": 963,
             "r_supp_kept": 0.29406392694063926,
-            "r_mass_kept": 0.5641342747322069
+            "r_mass_kept": 0.5641352627489231
           },
           {
             "parent_global": 965,
             "r_supp_kept": 0.0825364871665828,
-            "r_mass_kept": 0.2827973105089706
+            "r_mass_kept": 0.2827972403220982
           },
           {
             "parent_global": 972,
             "r_supp_kept": 0.3487603305785124,
-            "r_mass_kept": 0.5686130366546109
+            "r_mass_kept": 0.5686127189914905
           },
           {
             "parent_global": 975,
             "r_supp_kept": 0.09037037037037036,
-            "r_mass_kept": 0.013861570276986555
+            "r_mass_kept": 0.013861571718722404
           },
           {
             "parent_global": 983,
             "r_supp_kept": 0.35172413793103446,
-            "r_mass_kept": 0.6515298853489356
+            "r_mass_kept": 0.6515299441903899
           },
           {
             "parent_global": 994,
             "r_supp_kept": 0.2735483870967742,
-            "r_mass_kept": 0.4806791238315764
+            "r_mass_kept": 0.48067929487604477
           },
           {
             "parent_global": 996,
             "r_supp_kept": 0.3924050632911392,
-            "r_mass_kept": 0.059626643503086545
+            "r_mass_kept": 0.059626640368015904
           },
           {
             "parent_global": 998,
             "r_supp_kept": 0.15340253748558247,
-            "r_mass_kept": 0.46559854186984756
+            "r_mass_kept": 0.46559857638961866
           },
           {
             "parent_global": 1020,
             "r_supp_kept": 0.1942675159235669,
-            "r_mass_kept": 0.022129323665602996
+            "r_mass_kept": 0.022129335668846048
           },
           {
             "parent_global": 1052,
             "r_supp_kept": 0.0599721059972106,
-            "r_mass_kept": 0.20372340321554366
+            "r_mass_kept": 0.20372335241031422
           },
           {
             "parent_global": 1056,
             "r_supp_kept": 0.06181818181818182,
-            "r_mass_kept": 0.21681873701979762
+            "r_mass_kept": 0.21681872044594622
           },
           {
             "parent_global": 1082,
             "r_supp_kept": 0.04008438818565401,
-            "r_mass_kept": 0.23486033524682792
+            "r_mass_kept": 0.23486039817741458
           },
           {
             "parent_global": 1099,
             "r_supp_kept": 0.09663865546218488,
-            "r_mass_kept": 0.09083990565731352
+            "r_mass_kept": 0.09083988679983113
           },
           {
             "parent_global": 1104,
             "r_supp_kept": 0.16724982505248426,
-            "r_mass_kept": 0.412201227313022
+            "r_mass_kept": 0.41220127492554437
           },
           {
             "parent_global": 1108,
             "r_supp_kept": 0.1220472440944882,
-            "r_mass_kept": 0.3835883845795966
+            "r_mass_kept": 0.38358826995756584
           },
           {
             "parent_global": 1113,
             "r_supp_kept": 0.14495798319327732,
-            "r_mass_kept": 0.5548922479249968
+            "r_mass_kept": 0.5548922706760612
           },
           {
             "parent_global": 1120,
             "r_supp_kept": 0.11378737541528239,
-            "r_mass_kept": 0.1682904608634966
+            "r_mass_kept": 0.16829052012726312
           },
           {
             "parent_global": 1134,
             "r_supp_kept": 0.14754716981132077,
-            "r_mass_kept": 0.21098192692552453
+            "r_mass_kept": 0.21098191292846155
           },
           {
             "parent_global": 1142,
             "r_supp_kept": 0.06334371754932502,
-            "r_mass_kept": 0.004426628915825507
+            "r_mass_kept": 0.004426628779639075
           },
           {
             "parent_global": 1155,
             "r_supp_kept": 0.0877914951989026,
-            "r_mass_kept": 0.44275429893596124
+            "r_mass_kept": 0.44275412711106954
           },
           {
             "parent_global": 1159,
             "r_supp_kept": 0.17976031957390146,
-            "r_mass_kept": 0.3541569245068158
+            "r_mass_kept": 0.3541568302439407
           },
           {
             "parent_global": 1169,
             "r_supp_kept": 0.18694362017804153,
-            "r_mass_kept": 0.4826528650669269
+            "r_mass_kept": 0.4826529612013046
           },
           {
             "parent_global": 1173,
             "r_supp_kept": 0.2909930715935335,
-            "r_mass_kept": 0.5589157990571803
+            "r_mass_kept": 0.558915652664561
           },
           {
             "parent_global": 1179,
             "r_supp_kept": 0.1343612334801762,
-            "r_mass_kept": 0.014242880904182659
+            "r_mass_kept": 0.01424288368667366
           },
           {
             "parent_global": 1180,
             "r_supp_kept": 0.0989456609894566,
-            "r_mass_kept": 0.2435326700861917
+            "r_mass_kept": 0.24353277206344653
           },
           {
             "parent_global": 1183,
             "r_supp_kept": 0.1991304347826087,
-            "r_mass_kept": 0.49246270364019823
+            "r_mass_kept": 0.4924629442796904
           },
           {
             "parent_global": 1191,
             "r_supp_kept": 0.7018581861884071,
-            "r_mass_kept": 0.9038679606907989
+            "r_mass_kept": 0.9038657580333174
           },
           {
             "parent_global": 1195,
             "r_supp_kept": 0.08555399719495091,
-            "r_mass_kept": 0.015385492323751982
+            "r_mass_kept": 0.015385491631946151
           },
           {
             "parent_global": 1199,
             "r_supp_kept": 0.06278026905829596,
-            "r_mass_kept": 0.357301936705457
+            "r_mass_kept": 0.35730187802445995
           },
           {
             "parent_global": 1204,
             "r_supp_kept": 0.06654991243432574,
-            "r_mass_kept": 0.14981583608588084
+            "r_mass_kept": 0.1498158454970302
           },
           {
             "parent_global": 1215,
             "r_supp_kept": 0.3850574712643678,
-            "r_mass_kept": 0.06633335322676864
+            "r_mass_kept": 0.06633338995164359
           },
           {
             "parent_global": 1220,
             "r_supp_kept": 0.4405594405594406,
-            "r_mass_kept": 0.031213586415666107
+            "r_mass_kept": 0.031213591793538466
           },
           {
             "parent_global": 1223,
             "r_supp_kept": 0.20915032679738563,
-            "r_mass_kept": 0.7163057142470602
+            "r_mass_kept": 0.7162979753544378
           },
           {
             "parent_global": 1241,
             "r_supp_kept": 0.18764434180138567,
-            "r_mass_kept": 0.406767613711379
+            "r_mass_kept": 0.40676763740658123
           },
           {
             "parent_global": 1242,
             "r_supp_kept": 0.11545988258317025,
-            "r_mass_kept": 0.4508874239496751
+            "r_mass_kept": 0.45088774958627353
           },
           {
             "parent_global": 1257,
             "r_supp_kept": 0.09272300469483569,
-            "r_mass_kept": 0.06052561519596792
+            "r_mass_kept": 0.06052564232107357
           },
           {
             "parent_global": 1270,
             "r_supp_kept": 0.021042713567839197,
-            "r_mass_kept": 0.025151641020208088
+            "r_mass_kept": 0.025151649575478077
           },
           {
             "parent_global": 1273,
             "r_supp_kept": 0.02305605786618445,
-            "r_mass_kept": 0.025083535080341824
+            "r_mass_kept": 0.025083535863357424
           },
           {
             "parent_global": 1284,
             "r_supp_kept": 0.10075566750629723,
-            "r_mass_kept": 0.34935435009161253
+            "r_mass_kept": 0.34935438012628034
           },
           {
             "parent_global": 1297,
             "r_supp_kept": 0.6577380952380952,
-            "r_mass_kept": 0.9185811169222416
+            "r_mass_kept": 0.91858454790149
           },
           {
             "parent_global": 1299,
             "r_supp_kept": 0.019009216589861752,
-            "r_mass_kept": 0.05821222993533815
+            "r_mass_kept": 0.058212239572242176
           },
           {
             "parent_global": 1300,
             "r_supp_kept": 0.15625,
-            "r_mass_kept": 0.11432413061917596
+            "r_mass_kept": 0.11432410322837568
           },
           {
             "parent_global": 1307,
             "r_supp_kept": 0.079002079002079,
-            "r_mass_kept": 0.1832575113536656
+            "r_mass_kept": 0.18325747089282274
           },
           {
             "parent_global": 1309,
             "r_supp_kept": 0.310671256454389,
-            "r_mass_kept": 0.41861076442813916
+            "r_mass_kept": 0.4186106028452549
           },
           {
             "parent_global": 1317,
             "r_supp_kept": 0.43765281173594134,
-            "r_mass_kept": 0.6971148017673238
+            "r_mass_kept": 0.6971147589284797
           },
           {
             "parent_global": 1321,
             "r_supp_kept": 0.12115384615384615,
-            "r_mass_kept": 0.007816219287341448
+            "r_mass_kept": 0.00781622017192626
           },
           {
             "parent_global": 1331,
             "r_supp_kept": 0.07530120481927711,
-            "r_mass_kept": 0.1241841946550255
+            "r_mass_kept": 0.12418420408039801
           },
           {
             "parent_global": 1337,
             "r_supp_kept": 0.03511705685618729,
-            "r_mass_kept": 0.1884334964014969
+            "r_mass_kept": 0.18843347978121552
           },
           {
             "parent_global": 1351,
             "r_supp_kept": 0.14195183776932827,
-            "r_mass_kept": 0.11821399323710517
+            "r_mass_kept": 0.11821211261492173
           },
           {
             "parent_global": 1352,
             "r_supp_kept": 0.02917414721723519,
-            "r_mass_kept": 0.004276352662582489
+            "r_mass_kept": 0.00427635484657084
           },
           {
             "parent_global": 1354,
             "r_supp_kept": 0.09198606271777003,
-            "r_mass_kept": 0.2719179150408937
+            "r_mass_kept": 0.2719179467573751
           },
           {
             "parent_global": 1358,
             "r_supp_kept": 0.11398354876615746,
-            "r_mass_kept": 0.25554045179328577
+            "r_mass_kept": 0.25554039736561696
           },
           {
             "parent_global": 1374,
             "r_supp_kept": 0.11475409836065574,
-            "r_mass_kept": 0.24444761649935065
+            "r_mass_kept": 0.24444769191050314
           },
           {
             "parent_global": 1380,
             "r_supp_kept": 0.010976408912188729,
-            "r_mass_kept": 0.0032711848904741505
+            "r_mass_kept": 0.003271184924794897
           },
           {
             "parent_global": 1381,
             "r_supp_kept": 0.10625,
-            "r_mass_kept": 0.47263263868114547
+            "r_mass_kept": 0.47263328082554135
           },
           {
             "parent_global": 1383,
             "r_supp_kept": 0.30984555984555984,
-            "r_mass_kept": 0.4756721098618374
+            "r_mass_kept": 0.47567468327428464
           },
           {
             "parent_global": 1387,
             "r_supp_kept": 0.055272108843537414,
-            "r_mass_kept": 0.010501460207727834
+            "r_mass_kept": 0.010501463769528534
           },
           {
             "parent_global": 1391,
             "r_supp_kept": 0.11806543385490754,
-            "r_mass_kept": 0.35734397682380825
+            "r_mass_kept": 0.3573440470443592
           },
           {
             "parent_global": 1394,
             "r_supp_kept": 0.18006430868167203,
-            "r_mass_kept": 0.026490520886308884
+            "r_mass_kept": 0.02649088774623112
           },
           {
             "parent_global": 1396,
             "r_supp_kept": 0.3810597519729425,
-            "r_mass_kept": 0.6874687138373754
+            "r_mass_kept": 0.6874682952563624
           },
           {
             "parent_global": 1398,
             "r_supp_kept": 0.06837606837606838,
-            "r_mass_kept": 0.07607865472968371
+            "r_mass_kept": 0.07607866380139826
           },
           {
             "parent_global": 1399,
             "r_supp_kept": 0.20498614958448755,
-            "r_mass_kept": 0.6173406548239926
+            "r_mass_kept": 0.6173404221981567
           },
           {
             "parent_global": 1408,
             "r_supp_kept": 0.08333333333333333,
-            "r_mass_kept": 0.03492887214375538
+            "r_mass_kept": 0.03492887928525635
           },
           {
             "parent_global": 1418,
             "r_supp_kept": 0.3,
-            "r_mass_kept": 0.07720356974554714
+            "r_mass_kept": 0.07720368083302406
           },
           {
             "parent_global": 1423,
             "r_supp_kept": 0.1,
-            "r_mass_kept": 0.27460457140861544
+            "r_mass_kept": 0.2746125652003347
           },
           {
             "parent_global": 1424,
             "r_supp_kept": 0.07179487179487179,
-            "r_mass_kept": 0.25848185248889255
+            "r_mass_kept": 0.2584819333813548
           },
           {
             "parent_global": 1429,
             "r_supp_kept": 0.23668639053254437,
-            "r_mass_kept": 0.6867495584076295
+            "r_mass_kept": 0.68674923203088
           },
           {
             "parent_global": 1444,
             "r_supp_kept": 0.14836795252225518,
-            "r_mass_kept": 0.4671722253743725
+            "r_mass_kept": 0.46717219671098426
           },
           {
             "parent_global": 1452,
             "r_supp_kept": 0.08167613636363637,
-            "r_mass_kept": 0.2966865118884681
+            "r_mass_kept": 0.2966864098231474
           },
           {
             "parent_global": 1455,
             "r_supp_kept": 0.01979293544457978,
-            "r_mass_kept": 0.0037388675748418003
+            "r_mass_kept": 0.0037388684969219418
           },
           {
             "parent_global": 1457,
             "r_supp_kept": 0.05747126436781609,
-            "r_mass_kept": 0.19805937352310754
+            "r_mass_kept": 0.19805928460797936
           },
           {
             "parent_global": 1462,
             "r_supp_kept": 0.1456953642384106,
-            "r_mass_kept": 0.22283462982411312
+            "r_mass_kept": 0.2228346643229266
           },
           {
             "parent_global": 1463,
             "r_supp_kept": 0.12345679012345678,
-            "r_mass_kept": 0.49913839977432833
+            "r_mass_kept": 0.49913835751447044
           },
           {
             "parent_global": 1466,
             "r_supp_kept": 0.09102564102564102,
-            "r_mass_kept": 0.2380694990715282
+            "r_mass_kept": 0.23806946780621832
           },
           {
             "parent_global": 1472,
             "r_supp_kept": 0.1766304347826087,
-            "r_mass_kept": 0.05241843956930063
+            "r_mass_kept": 0.05241845274810341
           },
           {
             "parent_global": 1474,
             "r_supp_kept": 0.19595083152566883,
-            "r_mass_kept": 0.3087569258084481
+            "r_mass_kept": 0.3087568870644719
           },
           {
             "parent_global": 1481,
             "r_supp_kept": 0.14300736067297581,
-            "r_mass_kept": 0.32433790725037037
+            "r_mass_kept": 0.32433779053501655
           },
           {
             "parent_global": 1483,
             "r_supp_kept": 0.05788982259570495,
-            "r_mass_kept": 0.016009038213262106
+            "r_mass_kept": 0.01600903586698697
           },
           {
             "parent_global": 1489,
             "r_supp_kept": 0.14173228346456693,
-            "r_mass_kept": 0.19910098346599148
+            "r_mass_kept": 0.19910107297543023
           },
           {
             "parent_global": 1494,
             "r_supp_kept": 0.33157894736842103,
-            "r_mass_kept": 0.39543074630479275
+            "r_mass_kept": 0.39543187339892594
           },
           {
             "parent_global": 1500,
             "r_supp_kept": 0.1353975815316966,
-            "r_mass_kept": 0.2171205940642637
+            "r_mass_kept": 0.21712144863885574
           },
           {
             "parent_global": 1501,
             "r_supp_kept": 0.5620805369127517,
-            "r_mass_kept": 0.4237460598734617
+            "r_mass_kept": 0.42374595603549525
           },
           {
             "parent_global": 1508,
             "r_supp_kept": 0.16939890710382513,
-            "r_mass_kept": 0.020208929884587723
+            "r_mass_kept": 0.020208932543576343
           },
           {
             "parent_global": 1511,
             "r_supp_kept": 0.19977426636568849,
-            "r_mass_kept": 0.4701946855172046
+            "r_mass_kept": 0.47019488592534975
           },
           {
             "parent_global": 1524,
             "r_supp_kept": 0.3204225352112676,
-            "r_mass_kept": 0.24478187383263128
+            "r_mass_kept": 0.2447823971281117
           },
           {
             "parent_global": 1532,
             "r_supp_kept": 0.047556142668428,
-            "r_mass_kept": 0.27962398953022133
+            "r_mass_kept": 0.2796239169793517
           },
           {
             "parent_global": 1554,
             "r_supp_kept": 0.4137022397891963,
-            "r_mass_kept": 0.6455756325825976
+            "r_mass_kept": 0.6455754856523017
           },
           {
             "parent_global": 1556,
             "r_supp_kept": 0.2,
-            "r_mass_kept": 0.034719071375980494
+            "r_mass_kept": 0.0347197397524041
           },
           {
             "parent_global": 1557,
             "r_supp_kept": 0.2995169082125604,
-            "r_mass_kept": 0.009077786982820517
+            "r_mass_kept": 0.00907778823836071
           },
           {
             "parent_global": 1560,
             "r_supp_kept": 0.017136539524599224,
-            "r_mass_kept": 0.005443403518350159
+            "r_mass_kept": 0.0054434029190863036
           },
           {
             "parent_global": 1571,
             "r_supp_kept": 0.8087248322147651,
-            "r_mass_kept": 0.9825004432329195
+            "r_mass_kept": 0.982497069191307
           },
           {
             "parent_global": 1581,
             "r_supp_kept": 0.16768759571209801,
-            "r_mass_kept": 0.5630144895133424
+            "r_mass_kept": 0.563014357685868
           },
           {
             "parent_global": 1584,
             "r_supp_kept": 0.10104529616724739,
-            "r_mass_kept": 0.01280881581076582
+            "r_mass_kept": 0.012808819532203444
           },
           {
             "parent_global": 1598,
             "r_supp_kept": 0.023923444976076555,
-            "r_mass_kept": 0.1092592560570458
+            "r_mass_kept": 0.10925925044472275
           },
           {
             "parent_global": 1604,
             "r_supp_kept": 0.10940919037199125,
-            "r_mass_kept": 0.49437607089918634
+            "r_mass_kept": 0.4943759299801977
           },
           {
             "parent_global": 1610,
             "r_supp_kept": 0.08065843621399177,
-            "r_mass_kept": 0.3283679542497619
+            "r_mass_kept": 0.32836792430208417
           },
           {
             "parent_global": 1616,
             "r_supp_kept": 0.06408952187182096,
-            "r_mass_kept": 0.00815441034632274
+            "r_mass_kept": 0.008154404565913197
           },
           {
             "parent_global": 1646,
             "r_supp_kept": 0.3152,
-            "r_mass_kept": 0.4974877644090995
+            "r_mass_kept": 0.4974838973608758
           },
           {
             "parent_global": 1648,
             "r_supp_kept": 0.29411764705882354,
-            "r_mass_kept": 0.05116887737281828
+            "r_mass_kept": 0.0511689832862743
           },
           {
             "parent_global": 1657,
             "r_supp_kept": 0.0306558013193636,
-            "r_mass_kept": 0.10133971545240343
+            "r_mass_kept": 0.10133958582311664
           },
           {
             "parent_global": 1670,
             "r_supp_kept": 0.580952380952381,
-            "r_mass_kept": 0.26348698846874147
+            "r_mass_kept": 0.2634874995083708
           },
           {
             "parent_global": 1672,
             "r_supp_kept": 0.09090909090909091,
-            "r_mass_kept": 0.26851515346982613
+            "r_mass_kept": 0.2685152982967698
           },
           {
             "parent_global": 1676,
             "r_supp_kept": 0.009809750297265161,
-            "r_mass_kept": 0.01984955391926074
+            "r_mass_kept": 0.019849556992840862
           },
           {
             "parent_global": 1680,
             "r_supp_kept": 0.0546875,
-            "r_mass_kept": 0.5005757714987484
+            "r_mass_kept": 0.5005759310767777
           },
           {
             "parent_global": 1686,
             "r_supp_kept": 0.26521739130434785,
-            "r_mass_kept": 0.1921206760702951
+            "r_mass_kept": 0.19212060662465336
           },
           {
             "parent_global": 1691,
             "r_supp_kept": 0.03043691703485518,
-            "r_mass_kept": 0.016723083327823966
+            "r_mass_kept": 0.0167230829658948
           },
           {
             "parent_global": 1694,
             "r_supp_kept": 0.7721518987341772,
-            "r_mass_kept": 0.84517477168603
+            "r_mass_kept": 0.8451778105766303
           },
           {
             "parent_global": 1701,
             "r_supp_kept": 0.19875776397515527,
-            "r_mass_kept": 0.9503835353067088
+            "r_mass_kept": 0.9503839257125825
           },
           {
             "parent_global": 1709,
             "r_supp_kept": 0.045454545454545456,
-            "r_mass_kept": 0.16501933625910775
+            "r_mass_kept": 0.16501926764719557
           },
           {
             "parent_global": 1717,
             "r_supp_kept": 0.06771653543307087,
-            "r_mass_kept": 0.1802102274224126
+            "r_mass_kept": 0.18021019300996138
           },
           {
             "parent_global": 1727,
             "r_supp_kept": 0.038510911424903725,
-            "r_mass_kept": 0.07743909724520355
+            "r_mass_kept": 0.07743808906689008
           },
           {
             "parent_global": 1728,
             "r_supp_kept": 0.2716049382716049,
-            "r_mass_kept": 0.2949398849594458
+            "r_mass_kept": 0.29494000906025974
           },
           {
             "parent_global": 1741,
             "r_supp_kept": 0.06829268292682927,
-            "r_mass_kept": 0.3730660395417082
+            "r_mass_kept": 0.37306601562181396
           },
           {
             "parent_global": 1743,
             "r_supp_kept": 0.27510917030567683,
-            "r_mass_kept": 0.5245135637262812
+            "r_mass_kept": 0.524513404039069
           },
           {
             "parent_global": 1757,
             "r_supp_kept": 0.12345027697177526,
-            "r_mass_kept": 0.2981532773440661
+            "r_mass_kept": 0.2981531772206099
           },
           {
             "parent_global": 1761,
             "r_supp_kept": 0.03755054881571346,
-            "r_mass_kept": 0.06438571893987192
+            "r_mass_kept": 0.06438572330436176
           },
           {
             "parent_global": 1762,
             "r_supp_kept": 0.2012779552715655,
-            "r_mass_kept": 0.38066035635485773
+            "r_mass_kept": 0.38066039251247746
           },
           {
             "parent_global": 1764,
             "r_supp_kept": 0.20577617328519857,
-            "r_mass_kept": 0.05825130656504861
+            "r_mass_kept": 0.058252272260832655
           },
           {
             "parent_global": 1767,
             "r_supp_kept": 0.4010526315789474,
-            "r_mass_kept": 0.7669500425641353
+            "r_mass_kept": 0.7669476124598414
           },
           {
             "parent_global": 1777,
             "r_supp_kept": 0.40501043841336115,
-            "r_mass_kept": 0.4472708662001501
+            "r_mass_kept": 0.4472706481997375
           },
           {
             "parent_global": 1778,
             "r_supp_kept": 0.05512909979064899,
-            "r_mass_kept": 0.08961650674775724
+            "r_mass_kept": 0.08961645538482281
           },
           {
             "parent_global": 1782,
             "r_supp_kept": 0.14171511627906977,
-            "r_mass_kept": 0.5050509635086984
+            "r_mass_kept": 0.5050511043397514
           },
           {
             "parent_global": 1786,
             "r_supp_kept": 0.05238774055595153,
-            "r_mass_kept": 0.10378909519789141
+            "r_mass_kept": 0.10378910877677144
           },
           {
             "parent_global": 1791,
             "r_supp_kept": 0.16623376623376623,
-            "r_mass_kept": 0.022951219469086615
+            "r_mass_kept": 0.022951224335158366
           },
           {
             "parent_global": 1805,
             "r_supp_kept": 0.17316017316017315,
-            "r_mass_kept": 0.6274664884359671
+            "r_mass_kept": 0.6274668068402197
           },
           {
             "parent_global": 1813,
             "r_supp_kept": 0.11050102951269733,
-            "r_mass_kept": 0.3976956384606663
+            "r_mass_kept": 0.39769629982716515
           },
           {
             "parent_global": 1815,
-            "r_supp_kept": 0.07816091954022988,
-            "r_mass_kept": 0.11151511599597379
+            "r_supp_kept": 0.08027522935779817,
+            "r_mass_kept": 0.11159858305541248
           },
           {
             "parent_global": 1822,
             "r_supp_kept": 0.039540816326530615,
-            "r_mass_kept": 0.08346899059375633
+            "r_mass_kept": 0.08347022821202445
           },
           {
             "parent_global": 1823,
             "r_supp_kept": 0.16055045871559634,
-            "r_mass_kept": 0.022751367287325994
+            "r_mass_kept": 0.022751384662413277
           },
           {
             "parent_global": 1825,
             "r_supp_kept": 0.04830113257828115,
-            "r_mass_kept": 0.133927315248456
+            "r_mass_kept": 0.13392732342350983
           },
           {
             "parent_global": 1828,
             "r_supp_kept": 0.10561497326203209,
-            "r_mass_kept": 0.01077812436543873
+            "r_mass_kept": 0.01077812553675683
           },
           {
             "parent_global": 1840,
             "r_supp_kept": 0.15620718004932857,
-            "r_mass_kept": 0.2015675851253659
+            "r_mass_kept": 0.20156736736491535
           },
           {
             "parent_global": 1841,
             "r_supp_kept": 0.1631578947368421,
-            "r_mass_kept": 0.435281028510106
+            "r_mass_kept": 0.4352810252427728
           },
           {
             "parent_global": 1858,
             "r_supp_kept": 0.1558641975308642,
-            "r_mass_kept": 0.30271612695798716
+            "r_mass_kept": 0.3027162960983278
           },
           {
             "parent_global": 1862,
             "r_supp_kept": 0.06623931623931624,
-            "r_mass_kept": 0.013465890956047985
+            "r_mass_kept": 0.013465894305214249
           },
           {
             "parent_global": 1873,
             "r_supp_kept": 0.09907120743034056,
-            "r_mass_kept": 0.49353038912711766
+            "r_mass_kept": 0.4935305194096133
           },
           {
             "parent_global": 1881,
             "r_supp_kept": 0.06296992481203008,
-            "r_mass_kept": 0.11969420949395003
+            "r_mass_kept": 0.11969421313513415
           },
           {
             "parent_global": 1892,
             "r_supp_kept": 0.13267466478475654,
-            "r_mass_kept": 0.2504769868864717
+            "r_mass_kept": 0.250476994830482
           },
           {
             "parent_global": 1896,
             "r_supp_kept": 0.021948608137044967,
-            "r_mass_kept": 0.2855918317514639
+            "r_mass_kept": 0.28559190007890234
           },
           {
             "parent_global": 1902,
             "r_supp_kept": 0.15311004784688995,
-            "r_mass_kept": 0.6009569801466822
+            "r_mass_kept": 0.600957029915385
           },
           {
             "parent_global": 1908,
             "r_supp_kept": 0.090014064697609,
-            "r_mass_kept": 0.40179052389160563
+            "r_mass_kept": 0.40179046034766425
           },
           {
             "parent_global": 1911,
             "r_supp_kept": 0.15293420272673386,
-            "r_mass_kept": 0.23100719123119426
+            "r_mass_kept": 0.23100619218720644
           },
           {
             "parent_global": 1918,
             "r_supp_kept": 0.08743169398907104,
-            "r_mass_kept": 0.22951512644024274
+            "r_mass_kept": 0.2295151702175001
           },
           {
             "parent_global": 1919,
             "r_supp_kept": 0.10409556313993173,
-            "r_mass_kept": 0.010234220042327638
+            "r_mass_kept": 0.010234216806060074
           },
           {
             "parent_global": 1922,
             "r_supp_kept": 0.041237113402061855,
-            "r_mass_kept": 0.1280452809316171
+            "r_mass_kept": 0.12804532944499744
           },
           {
             "parent_global": 1926,
             "r_supp_kept": 0.1935483870967742,
-            "r_mass_kept": 0.46283067291698027
+            "r_mass_kept": 0.462830665153108
           },
           {
             "parent_global": 1930,
             "r_supp_kept": 0.248,
-            "r_mass_kept": 0.22718966609364116
+            "r_mass_kept": 0.22718984819781046
           },
           {
             "parent_global": 1936,
             "r_supp_kept": 0.5080645161290323,
-            "r_mass_kept": 0.7197277689922547
+            "r_mass_kept": 0.719738163693166
           },
           {
             "parent_global": 1938,
             "r_supp_kept": 0.15254237288135594,
-            "r_mass_kept": 0.06153081942576387
+            "r_mass_kept": 0.06153080008950246
           },
           {
             "parent_global": 1941,
             "r_supp_kept": 0.06971677559912855,
-            "r_mass_kept": 0.19573752891299528
+            "r_mass_kept": 0.19573758327542928
           },
           {
             "parent_global": 1948,
             "r_supp_kept": 0.25102880658436216,
-            "r_mass_kept": 0.3365606958145157
+            "r_mass_kept": 0.33656059333793775
           },
           {
             "parent_global": 1957,
             "r_supp_kept": 0.2620967741935484,
-            "r_mass_kept": 0.36510305804658094
+            "r_mass_kept": 0.3651035468705814
           },
           {
             "parent_global": 1963,
             "r_supp_kept": 0.09257473481195758,
-            "r_mass_kept": 0.30398051263885
+            "r_mass_kept": 0.3039805426917426
           },
           {
             "parent_global": 1965,
             "r_supp_kept": 0.19058823529411764,
-            "r_mass_kept": 0.4783193222823147
+            "r_mass_kept": 0.4783195749205131
           },
           {
             "parent_global": 1968,
             "r_supp_kept": 0.05056179775280899,
-            "r_mass_kept": 0.1090954028425213
+            "r_mass_kept": 0.10909544088624018
           },
           {
             "parent_global": 1969,
             "r_supp_kept": 0.07093425605536333,
-            "r_mass_kept": 0.3467856444192752
+            "r_mass_kept": 0.3467856875021293
           },
           {
             "parent_global": 1984,
             "r_supp_kept": 0.01430066271363795,
-            "r_mass_kept": 0.019509210399498704
+            "r_mass_kept": 0.0195092069668992
           },
           {
             "parent_global": 1988,
             "r_supp_kept": 0.2708333333333333,
-            "r_mass_kept": 0.6709464762629223
+            "r_mass_kept": 0.6709462899653245
           },
           {
             "parent_global": 1997,
             "r_supp_kept": 0.10961123110151189,
-            "r_mass_kept": 0.21266604675659895
+            "r_mass_kept": 0.21266607404305216
           },
           {
             "parent_global": 1999,
             "r_supp_kept": 0.41796875,
-            "r_mass_kept": 0.8373120818380766
+            "r_mass_kept": 0.8373119287572541
           },
           {
             "parent_global": 2003,
             "r_supp_kept": 0.013856812933025405,
-            "r_mass_kept": 0.025937974655027354
+            "r_mass_kept": 0.025937972348125903
           },
           {
             "parent_global": 2012,
             "r_supp_kept": 0.10451977401129943,
-            "r_mass_kept": 0.02950198176132688
+            "r_mass_kept": 0.029500357014020446
           },
           {
             "parent_global": 2017,
             "r_supp_kept": 0.3836477987421384,
-            "r_mass_kept": 0.07548882668139698
+            "r_mass_kept": 0.07548877237654054
           },
           {
             "parent_global": 2030,
             "r_supp_kept": 0.04628224582701062,
-            "r_mass_kept": 0.010795958757284145
+            "r_mass_kept": 0.01079595583143514
           },
           {
             "parent_global": 2037,
             "r_supp_kept": 0.04498269896193772,
-            "r_mass_kept": 0.012046913821432172
+            "r_mass_kept": 0.012046920695682724
           },
           {
             "parent_global": 2041,
             "r_supp_kept": 0.33516483516483514,
-            "r_mass_kept": 0.19584938851726552
+            "r_mass_kept": 0.195849301634376
           }
         ]
       },
