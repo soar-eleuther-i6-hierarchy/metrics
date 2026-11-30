@@ -14,6 +14,9 @@ Usage:
         --shard outputs/gemma-2-2b/layer_12/token_cache/shard_0000.pt \
         --sae-weights /path/to/sae_weights.safetensors \
         --out outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json
+
+Also writes the per-edge values behind those summaries (parent and child ids, parent
+firing rate, PMI, and S_res with its rank verdict) to --per-edge-out.
 """
 from __future__ import annotations
 
@@ -213,6 +216,7 @@ def evaluate_threshold_regime(
         child_locals = torch.nonzero(shortlist.any(dim=0)).flatten()
         child_locals = child_locals[fc[child_locals] >= C.MIN_PROBE_POS]
         sres_vals, n_sres_pass, n_g5 = [], 0, 0
+        scored = []                                   # per-edge probe results, with ids
         with torch.enable_grad():
             for cl in child_locals.tolist():
                 gc = cs + cl
@@ -229,6 +233,8 @@ def evaluate_threshold_regime(
                         ok, detail = sres_rank_check(corr, ps + pl, gc, C.SRES_RANK_TOP_K)
                         n_sres_pass += int(ok)
                         sres_vals.append(detail["s_res"])
+                        scored.append({"parent": ps + pl, "child": gc,
+                                       "s_res": float(detail["s_res"]), "pass": bool(ok)})
                         if bool(g4[pl, cl]) and ok:
                             n_g5 += 1
 
@@ -244,6 +250,10 @@ def evaluate_threshold_regime(
             "sres_frac_pass": n_sres_pass / len(sres_vals) if sres_vals else 0.0,
             "median_sres": float(np.median(sres_vals)) if sres_vals else None,
             "five_gate_funnel": [int(m1.sum()), int(g2.sum()), int(g3.sum()), int(g4.sum()), int(n_g5)],
+            # per-edge values, split off into their own file by main()
+            "edges": {"parent": (ps + pi).tolist(), "child": (cs + ci).tolist(),
+                      "parent_rate": fp_rate_e.tolist(), "pmi": pmi_e.tolist()},
+            "scored": scored,
         }
         del cofire[(p, c)]
 
@@ -262,6 +272,12 @@ def main() -> None:
     ap.add_argument("--sae-weights", type=Path, required=True, help="Path to sae_weights.safetensors")
     ap.add_argument("--tokenizer", type=str, default="google/gemma-2-2b", help="HF tokenizer ID or local path")
     ap.add_argument("--out", type=Path, default=ROOT / "outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json")
+    ap.add_argument("--per-edge-out", type=Path,
+                    default=ROOT / "outputs/gemma-2-2b/layer_12/sparsity_sweep_per_edge.json",
+                    help="per-edge values (ids, parent rate, PMI, S_res) for every regime and pair")
+    ap.add_argument("--regimes", nargs="+", default=["jumprelu_L0_91", "calibrated_L0_40", "calibrated_L0_20"],
+                    choices=["jumprelu_L0_91", "calibrated_L0_40", "calibrated_L0_20"],
+                    help="which thresholds to evaluate (default: all three)")
     args = ap.parse_args()
 
     from datasets import load_dataset
@@ -290,17 +306,21 @@ def main() -> None:
     thr_k40 = global_topk_threshold(resid, W_enc, b_enc, b_dec, k_target=40)
     thr_k20 = global_topk_threshold(resid, W_enc, b_enc, b_dec, k_target=20)
 
-    out = {
-        "thr_exported": float(thr_saved[0]),
-        "thr_k40": thr_k40,
-        "thr_k20": thr_k20,
-        "jumprelu_L0_91": evaluate_threshold_regime(resid, tok_bucket, W_enc, b_enc, W_dec, b_dec, thr_saved),
-        "calibrated_L0_40": evaluate_threshold_regime(resid, tok_bucket, W_enc, b_enc, W_dec, b_dec, thr_k40),
-        "calibrated_L0_20": evaluate_threshold_regime(resid, tok_bucket, W_enc, b_enc, W_dec, b_dec, thr_k20),
-    }
+    thresholds = {"jumprelu_L0_91": thr_saved, "calibrated_L0_40": thr_k40, "calibrated_L0_20": thr_k20}
+    out = {"thr_exported": float(thr_saved[0]), "thr_k40": thr_k40, "thr_k20": thr_k20}
+    for regime in args.regimes:
+        out[regime] = evaluate_threshold_regime(resid, tok_bucket, W_enc, b_enc, W_dec, b_dec,
+                                                thresholds[regime])
+    per_edge = {}
+    for regime in args.regimes:
+        per_edge[regime] = {}
+        for key, v in out[regime]["pairs"].items():
+            per_edge[regime][key] = {"candidates": v.pop("edges"), "scored": v.pop("scored")}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(out, indent=2))
+    args.per_edge_out.write_text(json.dumps(per_edge))
     print(f"Wrote {args.out}")
+    print(f"Wrote {args.per_edge_out}")
 
 
 if __name__ == "__main__":

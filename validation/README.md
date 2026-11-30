@@ -122,7 +122,7 @@ the summaries are kept.
 
 | Script | What changes | Summary it writes |
 | ------ | ------------ | ----------------- |
-| [`sparsity_sweep_gemma_l12.py`](sparsity_sweep_gemma_l12.py) | Matryoshka L0 = 90.6, 40 and 20 on gemma layer 12, all block pairs | `outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json` |
+| [`sparsity_sweep_gemma_l12.py`](sparsity_sweep_gemma_l12.py) | Matryoshka L0 = 90.6, 40 and 20 on gemma layer 12, all block pairs | `outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json`, and the per-edge values at the released threshold in `sparsity_sweep_per_edge.json` (run with `--regimes jumprelu_L0_91`) |
 | [`check_jumprelu_threshold.py`](check_jumprelu_threshold.py) | the exported JumpReLU threshold, read on the checkpoint's own training data | `outputs/gemma-2-2b/layer_12/jumprelu_threshold_check.json` |
 | [`flat_sae_baseline.py`](flat_sae_baseline.py), then [`compare_flat_baseline.py`](compare_flat_baseline.py) | a flat SAE (Gemma Scope) with blocks made by firing frequency | `outputs/gemma-2-2b/layer_12/flat_baseline_comparison.{json,md}` |
 | [`long_context_rerun.py`](long_context_rerun.py), then [`compare_long_context.py`](compare_long_context.py) | documents cut at 1,024 tokens instead of 128 | `outputs/gemma-2-2b/layer_12/long_context_comparison.{json,md}` |

@@ -18,9 +18,8 @@ Reads
     outputs/gemma-2-2b/layer_12/second_pass.json, outputs/gemma-2-2b-tsae/layer_12/second_pass.json
     outputs/toy-temporal/toy_probe/matryoshka_toy.json
     outputs/gemma-2-2b/layer_12/sparsity_sweep_l0_91_40_20.json
-    Block pair B3 -> B4 is graded in a separate run (gemma-2-2b/layer_12_b3b4). Its per-edge
-    points are drawn in (b) and (c) only when that run's exp0_stats.pt and second_pass.json are
-    under --stats-root; the repo keeps only its metrics_report.json.
+    outputs/gemma-2-2b/layer_12/sparsity_sweep_per_edge.json for block pair B3 -> B4, which
+    the stage-01 statistics do not hold (released threshold, L0 = 90.6)
 """
 
 from __future__ import annotations
@@ -37,6 +36,7 @@ from reporting.make_metric_ridges import GRID, INK, PAPER_DIR, edge_frame, load_
 G12 = C.OUT_DIR / "gemma-2-2b" / "layer_12"
 T12 = C.OUT_DIR / "gemma-2-2b-tsae" / "layer_12"
 SWEEP = G12 / "sparsity_sweep_l0_91_40_20.json"
+PER_EDGE = G12 / "sparsity_sweep_per_edge.json"
 TOY_PROBE = C.OUT_DIR / "toy-temporal" / "toy_probe" / "matryoshka_toy.json"
 PAIRS = ["0->1", "1->2", "2->3", "3->4"]
 PAIR_COL = {"0->1": "#0072B2", "1->2": "#009E73", "2->3": "#CC79A7", "3->4": "#6A3D9A"}
@@ -74,14 +74,18 @@ def collect(root: Path) -> dict:
         if k in sp:
             d["sres"][f"MSAE {_arrow(k)}"] = (_sres_points(st, G12 / "second_pass.json", k), PAIR_COL[k])
     del st
-    b34 = root / "gemma-2-2b/layer_12_b3b4"
-    if (b34 / "exp0_stats.pt").exists() and (b34 / "second_pass.json").exists():
-        st = load_stats(b34 / "exp0_stats.pt")
-        d["pmi"]["MSAE B3→B4"] = (_candidate_points(st, "3->4"), PAIR_COL["3->4"])
-        d["sres"]["MSAE B3→B4"] = (_sres_points(st, b34 / "second_pass.json", "3->4"), PAIR_COL["3->4"])
-        del st
+    # B3->B4 is not in the stage-01 statistics; its per-edge values come from the
+    # sparsity sweep at the released threshold (validation/sparsity_sweep_gemma_l12.py)
+    pe = load_json(PER_EDGE) if PER_EDGE.exists() else None
+    if pe:
+        e = pe["jumprelu_L0_91"]["3->4"]
+        cand = e["candidates"]
+        rate_of = dict(zip(cand["parent"], cand["parent_rate"]))
+        d["pmi"]["MSAE B3→B4"] = ((np.array(cand["parent_rate"]), np.array(cand["pmi"])), PAIR_COL["3->4"])
+        d["sres"]["MSAE B3→B4"] = ((np.array([rate_of[x["parent"]] for x in e["scored"]]),
+                                    np.array([x["s_res"] for x in e["scored"]])), PAIR_COL["3->4"])
     else:
-        print(f"note: no per-edge B3->B4 data under {b34}; (b) and (c) show B0->B1 to B2->B3")
+        print(f"note: {PER_EDGE} not found; (b) and (c) show B0->B1 to B2->B3")
 
     st = load_stats(root / "gemma-2-2b-tsae/layer_12/exp0_stats.pt")
     f = edge_frame(st, "0->1")
